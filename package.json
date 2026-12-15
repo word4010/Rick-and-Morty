@@ -13,6 +13,7 @@
   },
   "devDependencies": {
     "glob": "^8.1.0",
+    "sass": "^1.109.0",
     "vite": "^4.5.2"
   },
   "author": " <@gmail.com>",
