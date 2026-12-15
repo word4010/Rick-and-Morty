@@ -6,17 +6,110 @@
     <link rel="icon" type="image/svg+xml" href="/Rick-and-Morty/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rick and Morty</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Poppins&display=swap" rel="stylesheet" />
     
-  <script type="module" crossorigin src="/Rick-and-Morty/assets/main-568d112c.js"></script>
-  <link rel="stylesheet" href="/Rick-and-Morty/assets/main-66886d44.css">
+    
+  <script type="module" crossorigin src="/Rick-and-Morty/assets/main-7da963fd.js"></script>
+  <link rel="stylesheet" href="/Rick-and-Morty/assets/main-b7dbdf9e.css">
 </head>
 
 <body>
 
     <!-- Loads the specified .html file -->
     
-    
-    
+    <section class="hero hero-characters" aria-labelledby="characters-hero-title">
+    <div class="container hero__container">
+        <div class="hero__content">
+            <h1 id="characters-hero-title" class="hero__title">Characters</h1>
+            <p class="hero__description">
+                Our character bios provide detailed information on every member of the Smith family and
+                beyond. Get to know these unforgettable characters on a whole new level - start exploring
+                now!
+            </p>
+            <a href="./index.html" class="btn btn--outline hero__btn">Back home</a>
+        </div>
+
+        <div class="hero__media">
+            <div class="hero__frame hero__frame--accent">
+                <img src="../img/Characters/hero-section/characters-hero@1x.png" srcset="
+            ../img/Characters/hero-section/characters-hero@1x.png 1x,
+            ../img/Characters/hero-section/characters-hero@2x.png 2x,
+            ../img/Characters/hero-section/characters-hero@3x.png 3x
+          " alt="Rick Sanchez holding a portal gun" class="hero__img" loading="eager" />
+            </div>
+        </div>
+    </div>
+
+    <div class="tags-ribbon" aria-hidden="true">
+        <ul class="tags-ribbon__list">
+            <li class="tags-ribbon__item tags-ribbon__item--light">Sitcom</li>
+            <li class="tags-ribbon__item tags-ribbon__item--dark">the adventures</li>
+            <li class="tags-ribbon__item tags-ribbon__item--accent">Justin Roiland</li>
+            <li class="tags-ribbon__item tags-ribbon__item--dark">Rick and Morty</li>
+            <li class="tags-ribbon__item tags-ribbon__item--accent">creative</li>
+            <li class="tags-ribbon__item tags-ribbon__item--light">Animated</li>
+            <li class="tags-ribbon__item tags-ribbon__item--dark">superpower</li>
+            <li class="tags-ribbon__item tags-ribbon__item--accent">comics</li>
+        </ul>
+    </div>
+</section>
+    <section class="catalog characters-section" aria-label="Characters catalog">
+    <div class="container catalog__container">
+        <form class="filters characters-filters" role="search" aria-label="Filter characters">
+            <div class="filters__group">
+                <label for="character-name-input" class="filters__label">Name</label>
+                <div class="filters__input-wrap">
+                    <input type="search" id="character-name-input" name="name"
+                        class="filters__input filters__input--accent" placeholder="Enter name" autocomplete="off" />
+                    <span class="filters__icon" aria-hidden="true"></span>
+                </div>
+            </div>
+
+            <div class="filters__group">
+                <label for="character-status-select" class="filters__label">Status</label>
+                <select id="character-status-select" name="status" class="filters__select">
+                    <option value="">All</option>
+                    <option value="Alive" selected>Alive</option>
+                    <option value="Dead">Dead</option>
+                    <option value="unknown">Unknown</option>
+                </select>
+            </div>
+
+            <div class="filters__group">
+                <label for="character-type-select" class="filters__label">Type</label>
+                <select id="character-type-select" name="type" class="filters__select">
+                    <option value="" selected>All</option>
+                </select>
+            </div>
+
+            <div class="filters__group">
+                <label for="character-gender-select" class="filters__label">Gender</label>
+                <select id="character-gender-select" name="gender" class="filters__select">
+                    <option value="" selected>All</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Genderless">Genderless</option>
+                    <option value="unknown">Unknown</option>
+                </select>
+            </div>
+        </form>
+
+        <ul class="card-grid characters-list" data-characters-list></ul>
+
+        <div class="empty-state characters-empty" data-characters-empty hidden>
+            <p class="empty-state__text">Oops! Try looking for something else...</p>
+        </div>
+
+        <div class="catalog__actions">
+            <button type="button" class="btn btn--primary catalog__load-more" data-characters-load-more>
+                Load more
+            </button>
+        </div>
+    </div>
+</section>
     
 
     
