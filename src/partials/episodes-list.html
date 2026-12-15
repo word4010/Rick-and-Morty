@@ -1,0 +1,39 @@
+<section class="catalog episodes-section" aria-label="Episodes catalog">
+    <div class="container catalog__container">
+        <form class="filters episodes-filters" role="search" aria-label="Filter episodes">
+            <div class="filters__group">
+                <label for="episode-name-input" class="filters__label">Name</label>
+                <div class="filters__input-wrap">
+                    <input type="search" id="episode-name-input" name="name"
+                        class="filters__input filters__input--accent" placeholder="Enter name" autocomplete="off" />
+                    <span class="filters__icon" aria-hidden="true"></span>
+                </div>
+            </div>
+
+            <div class="filters__group">
+                <label for="episode-season-select" class="filters__label">Episode code</label>
+                <select id="episode-season-select" name="season" class="filters__select">
+                    <option value="all" selected>All season</option>
+                    <option value="S01">1 season</option>
+                    <option value="S02">2 season</option>
+                    <option value="S03">3 season</option>
+                    <option value="S04">4 season</option>
+                    <option value="S05">5 season</option>
+                    <option value="S06">6 season</option>
+                </select>
+            </div>
+        </form>
+
+        <ul class="card-grid episodes-list" data-episodes-list></ul>
+
+        <div class="empty-state episodes-empty" data-episodes-empty hidden>
+            <p class="empty-state__text">Oops! Try looking for something else...</p>
+        </div>
+
+        <div class="catalog__actions">
+            <button type="button" class="btn btn--primary catalog__load-more" data-episodes-load-more>
+                Load more
+            </button>
+        </div>
+    </div>
+</section>

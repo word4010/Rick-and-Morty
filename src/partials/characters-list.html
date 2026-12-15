@@ -1,0 +1,54 @@
+<section class="catalog characters-section" aria-label="Characters catalog">
+    <div class="container catalog__container">
+        <form class="filters characters-filters" role="search" aria-label="Filter characters">
+            <div class="filters__group">
+                <label for="character-name-input" class="filters__label">Name</label>
+                <div class="filters__input-wrap">
+                    <input type="search" id="character-name-input" name="name"
+                        class="filters__input filters__input--accent" placeholder="Enter name" autocomplete="off" />
+                    <span class="filters__icon" aria-hidden="true"></span>
+                </div>
+            </div>
+
+            <div class="filters__group">
+                <label for="character-status-select" class="filters__label">Status</label>
+                <select id="character-status-select" name="status" class="filters__select">
+                    <option value="">All</option>
+                    <option value="Alive" selected>Alive</option>
+                    <option value="Dead">Dead</option>
+                    <option value="unknown">Unknown</option>
+                </select>
+            </div>
+
+            <div class="filters__group">
+                <label for="character-type-select" class="filters__label">Type</label>
+                <select id="character-type-select" name="type" class="filters__select">
+                    <option value="" selected>All</option>
+                </select>
+            </div>
+
+            <div class="filters__group">
+                <label for="character-gender-select" class="filters__label">Gender</label>
+                <select id="character-gender-select" name="gender" class="filters__select">
+                    <option value="" selected>All</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Genderless">Genderless</option>
+                    <option value="unknown">Unknown</option>
+                </select>
+            </div>
+        </form>
+
+        <ul class="card-grid characters-list" data-characters-list></ul>
+
+        <div class="empty-state characters-empty" data-characters-empty hidden>
+            <p class="empty-state__text">Oops! Try looking for something else...</p>
+        </div>
+
+        <div class="catalog__actions">
+            <button type="button" class="btn btn--primary catalog__load-more" data-characters-load-more>
+                Load more
+            </button>
+        </div>
+    </div>
+</section>
