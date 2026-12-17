@@ -1,0 +1,1 @@
+import "./js/create-characters-markup";
