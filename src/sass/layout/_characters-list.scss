@@ -35,7 +35,8 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     color: $color-text-primary;
 }
 
-.filters__input-wrap {
+.filters__input-wrap,
+.filters__select-wrap {
     position: relative;
     display: flex;
     align-items: center;
@@ -78,6 +79,13 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 }
 
+.filters__select {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    padding-right: 46px;
+}
+
 .filters__input--accent {
     background-color: $color-accent;
     border-color: $color-text-primary;
@@ -96,43 +104,31 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 }
 
-.filters__icon {
+.filters__icon,
+.filters__arrow {
     position: absolute;
-    right: 20px;
+    right: 18px;
     top: 50%;
     transform: translateY(-50%);
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: $color-text-primary;
     pointer-events: none;
     transition: transform 280ms $ease-spring;
-
-    &::before {
-        content: "";
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 11px;
-        height: 11px;
-        border: 1.5px solid $color-text-primary;
-        border-radius: 50%;
-    }
-
-    &::after {
-        content: "";
-        position: absolute;
-        right: 0;
-        bottom: 1px;
-        width: 6px;
-        height: 1.5px;
-        background-color: $color-text-primary;
-        transform: rotate(45deg);
-        transform-origin: right center;
-    }
 }
 
 .filters__input-wrap:hover .filters__icon,
 .filters__input-wrap:focus-within .filters__icon {
-    transform: translateY(-50%) scale(1.12) rotate(-8deg);
+    transform: translateY(calc(-50% - 2px)) scale(1.1) rotate(-8deg);
+}
+
+.filters__select-wrap:hover .filters__arrow {
+    transform: translateY(calc(-50% - 2px));
+}
+
+.filters__select-wrap:focus-within .filters__arrow {
+    transform: translateY(calc(-50% - 2px)) rotate(180deg);
 }
 
 .characters-list {
@@ -200,7 +196,7 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 48px 0;
+    padding: 64px 0;
 
     &[hidden] {
         display: none;
@@ -295,6 +291,10 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
         }
     }
 
+    .characters-empty {
+        padding: 88px 0;
+    }
+
     .empty-state__text {
         font-size: 20px;
     }
@@ -333,5 +333,9 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
         >li {
             width: calc((100% - 72px) / 4);
         }
+    }
+
+    .characters-empty {
+        padding: 112px 0;
     }
 }
