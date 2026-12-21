@@ -1,10 +1,14 @@
-@use "./base/reset";
 @use "./utils/variebles";
+@use "./base/reset";
+@use "./base/common";
 @use "./base/container";
+
 @use "./layout/header";
 @use "./layout/hero-home";
 @use "./layout/hero-characters";
 @use "./layout/hero-episodes";
+@use "./layout/characters-list";
+@use "./layout/episodes-list";
 @use "./layout/gallary";
 @use "./layout/slider-characters";
 @use "./layout/footer-dark";

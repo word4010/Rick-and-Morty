@@ -1,0 +1,192 @@
+/* Mobile First */
+.characters-section {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    padding: 32px 0 64px;
+}
+
+.catalog__container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+/* Фильтры */
+.characters-filters {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.filters__group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filters__label {
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.filters__input-wrap {
+    position: relative;
+}
+
+.filters__input,
+.filters__select {
+    width: 100%;
+    height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    border: 1px solid #d4d4d4;
+    background-color: var(--text-inverse);
+    color: var(--text-primary);
+    font-family: var(--second-family);
+    font-size: 14px;
+    outline: none;
+}
+
+.filters__input--accent {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+    padding-right: 42px;
+}
+
+.filters__input:focus,
+.filters__select:focus {
+    border-color: var(--bg-dark);
+}
+
+/* Лупа простым псевдоэлементом */
+.filters__icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    pointer-events: none;
+}
+
+.filters__icon::before {
+    content: "";
+    display: block;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--text-primary);
+    border-radius: 50%;
+}
+
+.filters__icon::after {
+    content: "";
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    width: 6px;
+    height: 2px;
+    background-color: var(--text-primary);
+    transform: rotate(45deg);
+}
+
+/* Список карточек (рендерятся из JS) */
+.characters-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.characters-list li {
+    border: 2px solid var(--accent-color);
+    border-radius: 20px;
+    overflow: hidden;
+    background-color: var(--text-inverse);
+}
+
+.characters-list img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+/* Пустой результат */
+.characters-empty {
+    text-align: center;
+    padding: 40px 16px;
+}
+
+.empty-state__text {
+    margin: 0;
+    font-family: var(--font-family);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+/* Кнопка Load more */
+.catalog__actions {
+    display: flex;
+    justify-content: center;
+}
+
+.catalog__load-more {
+    min-width: 160px;
+    height: 44px;
+    padding: 0 24px;
+    border-radius: 999px;
+    border: 1px solid var(--bg-dark);
+    background-color: transparent;
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.catalog__load-more:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+/* Планшет (>= 768px) */
+@media (min-width: 768px) {
+    .characters-section {
+        padding: 40px 0 80px;
+    }
+
+    .characters-filters {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 20px;
+    }
+
+    .characters-list {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+    }
+
+    .empty-state__text {
+        font-size: 20px;
+    }
+}
+
+/* Десктоп (>= 1280px) */
+@media (min-width: 1280px) {
+    .characters-section {
+        padding: 48px 0 88px;
+    }
+
+    .characters-filters {
+        grid-template-columns: 1.5fr 1fr 1fr 1fr;
+        align-items: end;
+        gap: 20px;
+    }
+
+    .characters-list {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px 24px;
+    }
+}

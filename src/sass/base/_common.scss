@@ -1,0 +1,23 @@
+@use "../utils/variebles" as *;
+
+.backdrop.is-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition-property: opacity;
+    transition-duration: 500ms;
+}
+
+.no-scroll {
+    overflow: hidden;
+}
+
+.backdrop.is-hidden .modal {
+    transform: translate(-50%, -50%) scale(0.25);
+}
+
+body {
+    font-family: $font-family;
+    color: $color-text-primary;
+    background: $color-bg-primary;
+}
