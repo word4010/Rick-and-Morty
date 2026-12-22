@@ -1,0 +1,29 @@
+/* CSS Variables */
+:root {
+    /* Fonts */
+    --font-family: "Montserrat", sans-serif;
+    --second-family: "Poppins", sans-serif;
+
+    /* Colors */
+    --color-accent: #A1D737;
+    --color-accent-hover: #DAF836;
+
+    --color-text-primary: #0D171D;
+    --color-text-white: #FAFAFA;
+
+    --color-bg-primary: #FFFFFF;
+    --color-bg-dark: #0D171D;
+}
+
+/* SCSS Variables */
+$font-family: "Montserrat", sans-serif;
+$second-family: "Poppins", sans-serif;
+
+$color-accent: #A1D737;
+$color-accent-hover: #DAF836;
+
+$color-text-primary: #0D171D;
+$color-text-white: #FAFAFA;
+
+$color-bg-primary: #FFFFFF;
+$color-bg-dark: #0D171D;

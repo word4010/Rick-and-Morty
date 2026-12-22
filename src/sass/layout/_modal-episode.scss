@@ -1,0 +1,74 @@
+@use "../utils/variebles" as *;
+
+$ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+.modal-episode {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-episode__meta {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 24px;
+}
+
+.modal-characters__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 16px;
+}
+
+.modal-characters__item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: calc((100% - 16px) / 2);
+    transition: transform 250ms $ease-spring;
+
+    &:hover {
+        transform: translateY(-2px);
+
+        .modal-characters__avatar {
+            border-color: $color-accent-hover;
+        }
+    }
+}
+
+.modal-characters__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    object-fit: cover;
+    border: 1.5px solid $color-accent;
+    flex-shrink: 0;
+    transition: border-color 250ms $ease-spring;
+}
+
+.modal-characters__name {
+    font-family: $font-family;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.25;
+    color: $color-text-white;
+}
+
+@media (min-width: 768px) {
+    .modal--episode {
+        max-width: 560px;
+    }
+
+    .modal-characters__item {
+        width: calc((100% - 32px) / 3);
+    }
+}
+
+@media (min-width: 1280px) {
+    .modal--episode {
+        max-width: 640px;
+    }
+
+    .modal-characters__item {
+        width: calc((100% - 48px) / 4);
+    }
+}
