@@ -3,20 +3,24 @@
 
 <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/Rick-and-Morty/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rick and Morty</title>
 
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Poppins&display=swap" rel="stylesheet" />
-        
-  <script type="module" crossorigin src="/Rick-and-Morty/assets/main-3cfb730f.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Poppins&display=swap"
+        rel="stylesheet" />
+    
+  <script type="module" crossorigin src="/Rick-and-Morty/assets/main-b758fdea.js"></script>
+  <link rel="stylesheet" href="/Rick-and-Morty/assets/main-8e9c9051.css">
 </head>
 
 <body>
-
-    <!-- Loads the specified .html file -->
     
     <section class="hero hero-characters" aria-labelledby="characters-hero-title">
     <div class="container hero__container">
@@ -62,36 +66,63 @@
                 <div class="filters__input-wrap">
                     <input type="search" id="character-name-input" name="name"
                         class="filters__input filters__input--accent" placeholder="Enter name" autocomplete="off" />
-                    <span class="filters__icon" aria-hidden="true"></span>
+                    <svg class="filters__icon" width="18" height="18" aria-hidden="true">
+                        <use href="/Rick-and-Morty/assets/symbol-defs-f988eb78.svg#icon-icon-search"></use>
+                    </svg>
                 </div>
             </div>
 
             <div class="filters__group">
                 <label for="character-status-select" class="filters__label">Status</label>
-                <select id="character-status-select" name="status" class="filters__select">
-                    <option value="">All</option>
-                    <option value="Alive" selected>Alive</option>
-                    <option value="Dead">Dead</option>
-                    <option value="unknown">Unknown</option>
-                </select>
+                <div class="filters__select-wrap">
+                    <select id="character-status-select" name="status" class="filters__select">
+                        <option value="" selected>All</option>
+                        <option value="alive">Alive</option>
+                        <option value="dead">Dead</option>
+                        <option value="unknown">Unknown</option>
+                    </select>
+                    <svg class="filters__arrow" width="18" height="18" aria-hidden="true">
+                        <use href="/Rick-and-Morty/assets/symbol-defs-f988eb78.svg#icon-icon-arrow-down"></use>
+                    </svg>
+                </div>
             </div>
 
             <div class="filters__group">
-                <label for="character-type-select" class="filters__label">Type</label>
-                <select id="character-type-select" name="type" class="filters__select">
-                    <option value="" selected>All</option>
-                </select>
+                <label for="character-species-select" class="filters__label">Species</label>
+                <div class="filters__select-wrap">
+                    <select id="character-species-select" name="species" class="filters__select">
+                        <option value="" selected>All</option>
+                        <option value="human">Human</option>
+                        <option value="alien">Alien</option>
+                        <option value="humanoid">Humanoid</option>
+                        <option value="robot">Robot</option>
+                        <option value="animal">Animal</option>
+                        <option value="cronenberg">Cronenberg</option>
+                        <option value="mythological creature">Mythological Creature</option>
+                        <option value="poopybutthole">Poopybutthole</option>
+                        <option value="disease">Disease</option>
+                        <option value="unknown">Unknown</option>
+                    </select>
+                    <svg class="filters__arrow" width="18" height="18" aria-hidden="true">
+                        <use href="/Rick-and-Morty/assets/symbol-defs-f988eb78.svg#icon-icon-arrow-down"></use>
+                    </svg>
+                </div>
             </div>
 
             <div class="filters__group">
                 <label for="character-gender-select" class="filters__label">Gender</label>
-                <select id="character-gender-select" name="gender" class="filters__select">
-                    <option value="" selected>All</option>
-                    <option value="Female">Female</option>
-                    <option value="Male">Male</option>
-                    <option value="Genderless">Genderless</option>
-                    <option value="unknown">Unknown</option>
-                </select>
+                <div class="filters__select-wrap">
+                    <select id="character-gender-select" name="gender" class="filters__select">
+                        <option value="" selected>All</option>
+                        <option value="female">Female</option>
+                        <option value="male">Male</option>
+                        <option value="genderless">Genderless</option>
+                        <option value="unknown">Unknown</option>
+                    </select>
+                    <svg class="filters__arrow" width="18" height="18" aria-hidden="true">
+                        <use href="/Rick-and-Morty/assets/symbol-defs-f988eb78.svg#icon-icon-arrow-down"></use>
+                    </svg>
+                </div>
             </div>
         </form>
 
@@ -109,6 +140,50 @@
     </div>
 </section>
     
+    <div class="backdrop is-hidden" data-character-modal>
+    <div class="modal modal--character" role="dialog" aria-modal="true" aria-label="Character details">
+        <button type="button" class="modal__close" data-modal-close aria-label="Close modal">
+        </button>
+
+        <div class="modal-character">
+            <div class="modal-character__profile">
+                <img src="" alt="" class="modal-character__img" data-character-img />
+
+                <ul class="modal-character__info">
+                    <li class="modal-info__item">
+                        <span class="modal-info__label">Status</span>
+                        <span class="modal-info__value" data-character-status></span>
+                    </li>
+                    <li class="modal-info__item">
+                        <span class="modal-info__label">Species</span>
+                        <span class="modal-info__value" data-character-species></span>
+                    </li>
+                    <li class="modal-info__item">
+                        <span class="modal-info__label">Gender</span>
+                        <span class="modal-info__value" data-character-gender></span>
+                    </li>
+                    <li class="modal-info__item">
+                        <span class="modal-info__label">Origin</span>
+                        <span class="modal-info__value" data-character-origin></span>
+                    </li>
+                    <li class="modal-info__item">
+                        <span class="modal-info__label">Location</span>
+                        <span class="modal-info__value" data-character-location></span>
+                    </li>
+                    <li class="modal-info__item">
+                        <span class="modal-info__label">Type</span>
+                        <span class="modal-info__value" data-character-type></span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="modal-character__episodes">
+                <h3 class="modal__title">Episodes</h3>
+                <ul class="modal-episodes__list" data-character-episodes></ul>
+            </div>
+        </div>
+    </div>
+</div>
 
     
 </body>

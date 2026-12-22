@@ -3,21 +3,24 @@
 
 <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/Rick-and-Morty/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Rick and Morty</title>
 
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Poppins&display=swap" rel="stylesheet" />
-
-    >
-  <script type="module" crossorigin src="/Rick-and-Morty/assets/main-3cfb730f.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Poppins&display=swap"
+        rel="stylesheet" />
+    
+  <script type="module" crossorigin src="/Rick-and-Morty/assets/main-b758fdea.js"></script>
+  <link rel="stylesheet" href="/Rick-and-Morty/assets/main-8e9c9051.css">
 </head>
 
 <body>
-
-    <!-- Loads the specified .html file -->
     
     <section class="hero hero-episodes" aria-labelledby="episodes-hero-title">
     <div class="container hero__container">
@@ -63,21 +66,28 @@
                 <div class="filters__input-wrap">
                     <input type="search" id="episode-name-input" name="name"
                         class="filters__input filters__input--accent" placeholder="Enter name" autocomplete="off" />
-                    <span class="filters__icon" aria-hidden="true"></span>
+                    <svg class="filters__icon" width="18" height="18" aria-hidden="true">
+                        <use href="/Rick-and-Morty/assets/symbol-defs-f988eb78.svg#icon-icon-search"></use>
+                    </svg>
                 </div>
             </div>
 
             <div class="filters__group">
                 <label for="episode-season-select" class="filters__label">Episode code</label>
-                <select id="episode-season-select" name="season" class="filters__select">
-                    <option value="all" selected>All season</option>
-                    <option value="S01">1 season</option>
-                    <option value="S02">2 season</option>
-                    <option value="S03">3 season</option>
-                    <option value="S04">4 season</option>
-                    <option value="S05">5 season</option>
-                    <option value="S06">6 season</option>
-                </select>
+                <div class="filters__select-wrap">
+                    <select id="episode-season-select" name="season" class="filters__select">
+                        <option value="all" selected>All season</option>
+                        <option value="S01">1 season</option>
+                        <option value="S02">2 season</option>
+                        <option value="S03">3 season</option>
+                        <option value="S04">4 season</option>
+                        <option value="S05">5 season</option>
+                        <option value="S06">6 season</option>
+                    </select>
+                    <svg class="filters__arrow" width="18" height="18" aria-hidden="true">
+                        <use href="/Rick-and-Morty/assets/symbol-defs-f988eb78.svg#icon-icon-arrow-down"></use>
+                    </svg>
+                </div>
             </div>
         </form>
 
@@ -95,6 +105,30 @@
     </div>
 </section>
     
+    <div class="backdrop is-hidden" data-episode-modal>
+    <div class="modal modal--episode" role="dialog" aria-modal="true" aria-label="Episode details">
+        <button type="button" class="modal__close" data-modal-close aria-label="Close modal">
+        </button>
+
+        <div class="modal-episode">
+            <h3 class="modal__title" data-episode-title></h3>
+
+            <div class="modal-episode__meta">
+                <div class="modal-info__item">
+                    <span class="modal-info__label">Id</span>
+                    <span class="modal-info__value" data-episode-id></span>
+                </div>
+                <div class="modal-info__item">
+                    <span class="modal-info__label">Air date</span>
+                    <span class="modal-info__value" data-episode-date></span>
+                </div>
+            </div>
+
+            <h4 class="modal__subtitle">Characters</h4>
+            <ul class="modal-characters__list" data-episode-characters></ul>
+        </div>
+    </div>
+</div>
 
     
 </body>
