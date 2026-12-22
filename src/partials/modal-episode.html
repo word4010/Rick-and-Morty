@@ -1,0 +1,24 @@
+<div class="backdrop is-hidden" data-episode-modal>
+    <div class="modal modal--episode" role="dialog" aria-modal="true" aria-label="Episode details">
+        <button type="button" class="modal__close" data-modal-close aria-label="Close modal">
+        </button>
+
+        <div class="modal-episode">
+            <h3 class="modal__title" data-episode-title></h3>
+
+            <div class="modal-episode__meta">
+                <div class="modal-info__item">
+                    <span class="modal-info__label">Id</span>
+                    <span class="modal-info__value" data-episode-id></span>
+                </div>
+                <div class="modal-info__item">
+                    <span class="modal-info__label">Air date</span>
+                    <span class="modal-info__value" data-episode-date></span>
+                </div>
+            </div>
+
+            <h4 class="modal__subtitle">Characters</h4>
+            <ul class="modal-characters__list" data-episode-characters></ul>
+        </div>
+    </div>
+</div>
