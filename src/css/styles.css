@@ -6,6 +6,10 @@
 */
 @import url('modern-normalize/modern-normalize.css');
 @import url('./reset.css');
+@import url("./slider-characters.css");
+@import url('./container.css');
+@import url('./characters-list.css');
+
 
 :root {
   --bg-primary: #FAFAFA;

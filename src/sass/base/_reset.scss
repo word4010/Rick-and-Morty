@@ -1,64 +1,44 @@
-// *,
-// *::before,
-// *::after {
-//   box-sizing: border-box;
-// }
+body {
+    margin: 0;
+}
 
-// *:not(dialog) {
-//   margin: 0;
-// }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+    margin-top: 0;
+}
 
-// @media (prefers-reduced-motion: no-preference) {
-//   html {
-//     interpolate-size: allow-keywords;
-//   }
-// }
+p:last-child {
+    margin-bottom: 0;
+}
 
-// body {
-//   line-height: 1.5;
+ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
 
-//   -webkit-font-smoothing: antialiased;
-// }
+a {
+    color: currentColor;
+    text-decoration: none;
+}
 
-// img,
-// picture,
-// video,
-// canvas,
-// svg {
-//   display: block;
-//   max-width: 100%;
-// }
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
 
-// input,
-// button,
-// textarea,
-// select {
-//   font: inherit;
-// }
+input,
+select {
+    font-family: inherit;
+}
 
-// p,
-// h1,
-// h2,
-// h3,
-// h4,
-// h5,
-// h6 {
-//   overflow-wrap: break-word;
-// }
-
-// p {
-//   text-wrap: pretty;
-// }
-// h1,
-// h2,
-// h3,
-// h4,
-// h5,
-// h6 {
-//   text-wrap: balance;
-// }
-
-// #root,
-// #__next {
-//   isolation: isolate;
-// }
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
