@@ -1,9 +1,7 @@
-import './js/create-episodes-markup.js';
 import { fetchEpisodes } from './js/api.js';
 import { createEpisodesMarkup } from './js/create-episodes-markup.js';
 import { initModalsListeners, openEpisodeModal } from './js/modals.js';
 
-const STORAGE_KEY = 'rm_episodes_second_half';
 const NAME_REGEX = /^[a-zA-Z0-9\s.'-]*$/;
 
 const refs = {
@@ -12,139 +10,100 @@ const refs = {
   seasonSelect: document.querySelector('#episode-season-select'),
   list: document.querySelector('[data-episodes-list]'),
   empty: document.querySelector('[data-episodes-empty]'),
-  loadMoreBtn: document.querySelector('[data-episodes-load-more]'),
-  container: document.querySelector('.catalog__container'),
+  sentinel: document.querySelector('[data-episodes-sentinel]'),
+  loader: document.querySelector('[data-episodes-loader]'),
 };
 
 const state = {
   filters: { name: '', episode: '' },
-  apiPage: 1,
-  totalApiPages: 0,
-  loadMoreClicks: 0,
-  isLoading: false,
-  infiniteScrollEnabled: false,
+  page: 0,
+  totalPages: 1,
+  loading: false,
 };
 
-let debounceTimer = null;
-let sentinel = null;
-let observer = null;
+let timer = null;
+let retryTimer = null;
+let reqId = 0;
 
-const isDesktop = () => window.matchMedia('(min-width: 1280px)').matches;
-
-const saveSecondHalf = (items) => {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  } catch {
-    // ignore storage quota errors
-  }
+const setLoader = (v) => {
+  if (refs.loader) refs.loader.hidden = !v;
 };
 
-const readSecondHalf = () => {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  } catch {
-    return [];
-  }
+const setEmpty = (v) => {
+  if (refs.empty) refs.empty.hidden = !v;
+  if (refs.list) refs.list.hidden = v;
 };
 
-const updateEmptyState = (isEmpty) => {
-  if (refs.empty) refs.empty.hidden = !isEmpty;
-  if (refs.list) refs.list.hidden = isEmpty;
-};
+const loadPage = async (reset = false) => {
+  if (state.loading) return;
+  if (!reset && state.page >= state.totalPages) return;
 
-const updateLoadMoreButton = () => {
-  if (!refs.loadMoreBtn) return;
-  const hasCachedHalf = !isDesktop() && readSecondHalf().length > 0;
-  const hasMoreApiPages = state.apiPage < state.totalApiPages;
-  const canLoadMore = hasCachedHalf || hasMoreApiPages;
-
-  refs.loadMoreBtn.hidden = !canLoadMore;
-  refs.loadMoreBtn.disabled = state.isLoading || !canLoadMore;
-};
-
-const renderCards = (items, { append = false } = {}) => {
-  if (!refs.list) return;
-  const markup = createEpisodesMarkup(items);
-  if (append) {
-    refs.list.insertAdjacentHTML('beforeend', markup);
-  } else {
-    refs.list.innerHTML = markup;
-  }
-};
-
-const loadPage = async ({ reset = false } = {}) => {
-  if (state.isLoading) return;
-  state.isLoading = true;
-  updateLoadMoreButton();
+  clearTimeout(retryTimer);
+  const id = ++reqId;
+  state.loading = true;
+  setLoader(true);
 
   try {
-    if (reset) {
-      state.apiPage = 1;
-      state.loadMoreClicks = 0;
-      saveSecondHalf([]);
-    }
-
+    const nextPage = reset ? 1 : state.page + 1;
     const { results = [], info = {} } = await fetchEpisodes({
-      page: state.apiPage,
+      page: nextPage,
       ...state.filters,
     });
+    if (id !== reqId) return;
 
-    state.totalApiPages = info.pages || 0;
+    state.page = nextPage;
+    state.totalPages = info.pages || 0;
 
     if (!results.length) {
-      renderCards([], { append: false });
-      updateEmptyState(true);
-      updateLoadMoreButton();
+      if (reset) {
+        refs.list.innerHTML = '';
+        setEmpty(true);
+      }
       return;
     }
 
-    updateEmptyState(false);
-
-    if (isDesktop()) {
-      saveSecondHalf([]);
-      renderCards(results, { append: !reset });
+    setEmpty(false);
+    const html = createEpisodesMarkup(results);
+    if (reset) {
+      refs.list.innerHTML = html;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } else {
-      const firstHalf = results.slice(0, 10);
-      const secondHalf = results.slice(10, 20);
-      saveSecondHalf(secondHalf);
-      renderCards(firstHalf, { append: !reset });
+      refs.list.insertAdjacentHTML('beforeend', html);
     }
-  } catch {
-    renderCards([], { append: false });
-    updateEmptyState(true);
+  } catch (error) {
+    if (id !== reqId) return;
+    console.warn('[Episodes] Request failed, retrying:', error);
+
+    if (reset) {
+      retryTimer = setTimeout(() => {
+        if (id === reqId) loadPage(true);
+      }, 2500);
+    } else if (refs.list && !refs.list.children.length) {
+      setEmpty(true);
+    }
   } finally {
-    state.isLoading = false;
-    updateLoadMoreButton();
-  }
-};
-
-const handleLoadMore = async () => {
-  if (state.isLoading) return;
-  state.loadMoreClicks += 1;
-
-  if (!isDesktop() && state.loadMoreClicks % 2 === 1) {
-    const cached = readSecondHalf();
-    if (cached.length) {
-      renderCards(cached, { append: true });
-      saveSecondHalf([]);
-      updateLoadMoreButton();
-      return;
+    if (id === reqId) {
+      state.loading = false;
+      setLoader(false);
     }
   }
-
-  if (state.apiPage >= state.totalApiPages) {
-    updateLoadMoreButton();
-    return;
-  }
-
-  state.apiPage += 1;
-  await loadPage({ reset: false });
 };
 
-const syncFiltersFromForm = () => {
-  const rawName = refs.nameInput?.value.trim() || '';
-  if (!NAME_REGEX.test(rawName)) {
-    refs.nameInput?.setCustomValidity('Only letters, numbers, spaces, . - \'');
+if (refs.sentinel) {
+  new IntersectionObserver(
+    (entries) => {
+      if (entries[0]?.isIntersecting && state.page > 0 && state.page < state.totalPages) {
+        loadPage(false);
+      }
+    },
+    { rootMargin: '400px 0px' }
+  ).observe(refs.sentinel);
+}
+
+const applyFilters = () => {
+  const name = refs.nameInput?.value.trim() || '';
+  if (!NAME_REGEX.test(name)) {
+    refs.nameInput?.setCustomValidity("Only letters, numbers, spaces, . - '");
     refs.nameInput?.reportValidity();
     return;
   }
@@ -152,48 +111,22 @@ const syncFiltersFromForm = () => {
 
   const season = refs.seasonSelect?.value || 'all';
   state.filters = {
-    name: rawName,
+    name,
     episode: season === 'all' ? '' : season,
   };
-
-  loadPage({ reset: true });
-};
-
-const initInfiniteScroll = () => {
-  if (!refs.container || !refs.loadMoreBtn) return;
-
-  sentinel = document.createElement('div');
-  sentinel.className = 'infinite-sentinel';
-  sentinel.setAttribute('aria-hidden', 'true');
-  refs.container.appendChild(sentinel);
-
-  observer = new IntersectionObserver(
-    (entries) => {
-      const entry = entries[0];
-      if (!entry?.isIntersecting || !state.infiniteScrollEnabled) return;
-      if (!refs.loadMoreBtn.hidden && !refs.loadMoreBtn.disabled) {
-        handleLoadMore();
-      }
-    },
-    { rootMargin: '240px' }
-  );
-
-  observer.observe(sentinel);
+  state.page = 0;
+  state.totalPages = 1;
+  loadPage(true);
 };
 
 refs.form?.addEventListener('submit', (e) => e.preventDefault());
 
 refs.nameInput?.addEventListener('input', () => {
-  clearTimeout(debounceTimer);
-  debounceTimer = setTimeout(syncFiltersFromForm, 300);
+  clearTimeout(timer);
+  timer = setTimeout(applyFilters, 300);
 });
 
-refs.seasonSelect?.addEventListener('change', syncFiltersFromForm);
-
-refs.loadMoreBtn?.addEventListener('click', () => {
-  state.infiniteScrollEnabled = true;
-  handleLoadMore();
-});
+refs.seasonSelect?.addEventListener('change', applyFilters);
 
 refs.list?.addEventListener('click', (event) => {
   const card = event.target.closest('[data-episode-id]');
@@ -201,5 +134,4 @@ refs.list?.addEventListener('click', (event) => {
 });
 
 initModalsListeners();
-initInfiniteScroll();
-loadPage({ reset: true });
+loadPage(true);

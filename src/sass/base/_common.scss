@@ -1,5 +1,17 @@
 @use "../utils/variebles" as *;
 
+html,
+body {
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 .backdrop.is-hidden {
     opacity: 0;
     visibility: hidden;

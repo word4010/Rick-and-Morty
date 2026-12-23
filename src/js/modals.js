@@ -3,12 +3,8 @@ import {
   fetchEpisodeById,
   fetchByUrls,
 } from './api.js';
-import {
-  createModalEpisodesMarkup,
-} from './create-characters-markup.js';
-import {
-  createModalCharactersMarkup,
-} from './create-episodes-markup.js';
+import { createModalEpisodesMarkup } from './create-characters-markup.js';
+import { createModalCharactersMarkup } from './create-episodes-markup.js';
 
 const getRefs = () => ({
   charBackdrop: document.querySelector('[data-character-modal]'),

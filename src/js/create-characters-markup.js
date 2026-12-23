@@ -11,11 +11,16 @@ export const createCharactersMarkup = (characters = []) =>
     .map(
       (character) => `
       <li data-character-id="${character.id}">
-        <img
-          src="${escapeHtml(character.image)}"
-          alt="${escapeHtml(character.name)}"
-          loading="lazy"
-        />
+        <div class="character-card__thumb is-loading">
+          <img
+            class="character-card__img"
+            src="${escapeHtml(character.image)}"
+            alt="${escapeHtml(character.name)}"
+            width="300"
+            height="300"
+            decoding="async"
+          />
+        </div>
         <h3 class="character-card__name">${escapeHtml(character.name)}</h3>
         <p class="character-card__meta"><span>Origin:</span> ${escapeHtml(character.origin?.name || 'Unknown')}</p>
         <p class="character-card__meta"><span>Location:</span> ${escapeHtml(character.location?.name || 'Unknown')}</p>

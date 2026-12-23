@@ -1,9 +1,7 @@
-import './js/create-characters-markup.js';
 import { fetchCharacters } from './js/api.js';
 import { createCharactersMarkup } from './js/create-characters-markup.js';
 import { initModalsListeners, openCharacterModal } from './js/modals.js';
 
-const STORAGE_KEY = 'rm_characters_second_half';
 const NAME_REGEX = /^[a-zA-Z0-9\s.'-]*$/;
 
 const refs = {
@@ -14,197 +12,155 @@ const refs = {
   genderSelect: document.querySelector('#character-gender-select'),
   list: document.querySelector('[data-characters-list]'),
   empty: document.querySelector('[data-characters-empty]'),
-  loadMoreBtn: document.querySelector('[data-characters-load-more]'),
-  container: document.querySelector('.catalog__container'),
+  sentinel: document.querySelector('[data-characters-sentinel]'),
+  loader: document.querySelector('[data-characters-loader]'),
 };
 
 const state = {
   filters: { name: '', status: '', species: '', gender: '' },
-  apiPage: 1,
-  totalApiPages: 0,
-  loadMoreClicks: 0,
-  isLoading: false,
-  infiniteScrollEnabled: false,
+  page: 0,
+  totalPages: 1,
+  loading: false,
 };
 
-let debounceTimer = null;
-let sentinel = null;
-let observer = null;
+let timer = null;
+let reqId = 0;
 
-const isDesktop = () => window.matchMedia('(min-width: 1280px)').matches;
-
-const saveSecondHalf = (items) => {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  } catch {
-    // ignore storage quota errors
-  }
+const setLoader = (v) => {
+  if (refs.loader) refs.loader.hidden = !v;
 };
 
-const readSecondHalf = () => {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  } catch {
-    return [];
-  }
+const setEmpty = (v) => {
+  if (refs.empty) refs.empty.hidden = !v;
+  if (refs.list) refs.list.hidden = v;
 };
 
-const updateEmptyState = (isEmpty) => {
-  if (refs.empty) refs.empty.hidden = !isEmpty;
-  if (refs.list) refs.list.hidden = isEmpty;
-};
-
-const updateLoadMoreButton = () => {
-  if (!refs.loadMoreBtn) return;
-  const hasCachedHalf = !isDesktop() && readSecondHalf().length > 0;
-  const hasMoreApiPages = state.apiPage < state.totalApiPages;
-  const canLoadMore = hasCachedHalf || hasMoreApiPages;
-
-  refs.loadMoreBtn.hidden = !canLoadMore;
-  refs.loadMoreBtn.disabled = state.isLoading || !canLoadMore;
-};
-
-const renderCards = (items, { append = false } = {}) => {
-  if (!refs.list) return;
-  const markup = createCharactersMarkup(items);
-  if (append) {
-    refs.list.insertAdjacentHTML('beforeend', markup);
-  } else {
-    refs.list.innerHTML = markup;
-  }
-};
-
-const loadPage = async ({ reset = false } = {}) => {
-  if (state.isLoading) return;
-  state.isLoading = true;
-  updateLoadMoreButton();
-
-  try {
-    if (reset) {
-      state.apiPage = 1;
-      state.loadMoreClicks = 0;
-      saveSecondHalf([]);
+const revealLoadedImages = () => {
+  refs.list?.querySelectorAll('img').forEach((img) => {
+    if (img.complete && img.naturalWidth > 0) {
+      img.classList.add('is-loaded');
+      img.closest('.character-card__thumb')?.classList.remove('is-loading');
     }
+  });
+};
 
+const loadPage = async (reset = false) => {
+  if (state.loading) return;
+  if (!reset && state.page >= state.totalPages) return;
+
+  const id = ++reqId;
+  state.loading = true;
+  setLoader(true);
+
+  try {
+    const nextPage = reset ? 1 : state.page + 1;
     const { results = [], info = {} } = await fetchCharacters({
-      page: state.apiPage,
+      page: nextPage,
       ...state.filters,
     });
+    if (id !== reqId) return;
 
-    state.totalApiPages = info.pages || 0;
+    state.page = nextPage;
+    state.totalPages = info.pages || 0;
 
     if (!results.length) {
-      renderCards([], { append: false });
-      updateEmptyState(true);
-      updateLoadMoreButton();
+      if (reset) {
+        refs.list.innerHTML = '';
+        setEmpty(true);
+      }
       return;
     }
 
-    updateEmptyState(false);
-
-    if (isDesktop()) {
-      saveSecondHalf([]);
-      renderCards(results, { append: !reset });
+    setEmpty(false);
+    const html = createCharactersMarkup(results);
+    if (reset) {
+      refs.list.innerHTML = html;
     } else {
-      const firstHalf = results.slice(0, 10);
-      const secondHalf = results.slice(10, 20);
-      saveSecondHalf(secondHalf);
-      renderCards(firstHalf, { append: !reset });
+      refs.list.insertAdjacentHTML('beforeend', html);
     }
-  } catch {
-    renderCards([], { append: false });
-    updateEmptyState(true);
+    revealLoadedImages();
   } finally {
-    state.isLoading = false;
-    updateLoadMoreButton();
+    if (id === reqId) {
+      state.loading = false;
+      setLoader(false);
+    }
   }
 };
 
-const handleLoadMore = async () => {
-  if (state.isLoading) return;
-  state.loadMoreClicks += 1;
+refs.list?.addEventListener(
+  'load',
+  (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    img.classList.add('is-loaded');
+    img.closest('.character-card__thumb')?.classList.remove('is-loading');
+  },
+  true
+);
 
-  if (!isDesktop() && state.loadMoreClicks % 2 === 1) {
-    const cached = readSecondHalf();
-    if (cached.length) {
-      renderCards(cached, { append: true });
-      saveSecondHalf([]);
-      updateLoadMoreButton();
+refs.list?.addEventListener(
+  'error',
+  (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement)) return;
+    const retries = Number(img.dataset.retries || 0);
+    if (retries >= 3) {
+      img.classList.add('is-loaded');
+      img.closest('.character-card__thumb')?.classList.remove('is-loading');
       return;
     }
-  }
+    img.dataset.retries = String(retries + 1);
+    const baseSrc = img.dataset.baseSrc || img.src.split('?')[0];
+    img.dataset.baseSrc = baseSrc;
+    setTimeout(() => {
+      if (img.isConnected) img.src = `${baseSrc}?retry=${retries + 1}`;
+    }, 2000 * (retries + 1));
+  },
+  true
+);
 
-  if (state.apiPage >= state.totalApiPages) {
-    updateLoadMoreButton();
-    return;
-  }
+if (refs.sentinel) {
+  new IntersectionObserver(
+    (entries) => {
+      if (entries[0]?.isIntersecting && state.page > 0 && state.page < state.totalPages) {
+        loadPage(false);
+      }
+    },
+    { rootMargin: '400px 0px' }
+  ).observe(refs.sentinel);
+}
 
-  state.apiPage += 1;
-  await loadPage({ reset: false });
-};
-
-const syncFiltersFromForm = () => {
-  const rawName = refs.nameInput?.value.trim() || '';
-  if (!NAME_REGEX.test(rawName)) {
-    refs.nameInput?.setCustomValidity('Only letters, numbers, spaces, . - \'');
+const applyFilters = () => {
+  const name = refs.nameInput?.value.trim() || '';
+  if (!NAME_REGEX.test(name)) {
+    refs.nameInput?.setCustomValidity("Only letters, numbers, spaces, . - '");
     refs.nameInput?.reportValidity();
     return;
   }
   refs.nameInput?.setCustomValidity('');
 
   state.filters = {
-    name: rawName,
+    name,
     status: refs.statusSelect?.value || '',
     species: refs.speciesSelect?.value || '',
     gender: refs.genderSelect?.value || '',
   };
-
-  loadPage({ reset: true });
-};
-
-const initInfiniteScroll = () => {
-  if (!refs.container || !refs.loadMoreBtn) return;
-
-  sentinel = document.createElement('div');
-  sentinel.className = 'infinite-sentinel';
-  sentinel.setAttribute('aria-hidden', 'true');
-  refs.container.appendChild(sentinel);
-
-  observer = new IntersectionObserver(
-    (entries) => {
-      const entry = entries[0];
-      if (!entry?.isIntersecting || !state.infiniteScrollEnabled) return;
-      if (!refs.loadMoreBtn.hidden && !refs.loadMoreBtn.disabled) {
-        handleLoadMore();
-      }
-    },
-    { rootMargin: '240px' }
-  );
-
-  observer.observe(sentinel);
+  loadPage(true);
 };
 
 refs.form?.addEventListener('submit', (e) => e.preventDefault());
-
 refs.nameInput?.addEventListener('input', () => {
-  clearTimeout(debounceTimer);
-  debounceTimer = setTimeout(syncFiltersFromForm, 300);
+  clearTimeout(timer);
+  timer = setTimeout(applyFilters, 400);
 });
+[refs.statusSelect, refs.speciesSelect, refs.genderSelect].forEach((el) =>
+  el?.addEventListener('change', applyFilters)
+);
 
-[refs.statusSelect, refs.speciesSelect, refs.genderSelect].forEach((select) => {
-  select?.addEventListener('change', syncFiltersFromForm);
-});
-
-refs.loadMoreBtn?.addEventListener('click', () => {
-  state.infiniteScrollEnabled = true;
-  handleLoadMore();
-});
-
-refs.list?.addEventListener('click', (event) => {
-  const card = event.target.closest('[data-character-id]');
+refs.list?.addEventListener('click', (e) => {
+  const card = e.target.closest('[data-character-id]');
   if (card) openCharacterModal(card.dataset.characterId);
 });
 
 initModalsListeners();
-initInfiniteScroll();
-loadPage({ reset: true });
+loadPage(true);
