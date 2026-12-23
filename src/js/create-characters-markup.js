@@ -1,0 +1,46 @@
+const escapeHtml = (value = '') =>
+  String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+
+export const createCharactersMarkup = (characters = []) =>
+  characters
+    .map(
+      (character) => `
+      <li data-character-id="${character.id}">
+        <img
+          src="${escapeHtml(character.image)}"
+          alt="${escapeHtml(character.name)}"
+          loading="lazy"
+        />
+        <h3 class="character-card__name">${escapeHtml(character.name)}</h3>
+        <p class="character-card__meta"><span>Origin:</span> ${escapeHtml(character.origin?.name || 'Unknown')}</p>
+        <p class="character-card__meta"><span>Location:</span> ${escapeHtml(character.location?.name || 'Unknown')}</p>
+      </li>
+    `
+    )
+    .join('');
+
+export const createModalEpisodesMarkup = (episodes = []) =>
+  episodes
+    .map(
+      (ep) => `
+      <li class="modal-episodes__item" data-episode-id="${ep.id}" style="cursor: pointer;">
+        <h4 class="modal-episodes__name">${escapeHtml(ep.name)}</h4>
+        <div class="modal-episodes__meta">
+          <div>
+            <span class="modal-info__label">Air date</span>
+            <span class="modal-info__value">${escapeHtml(ep.air_date)}</span>
+          </div>
+          <div>
+            <span class="modal-info__label">Episode</span>
+            <span class="modal-info__value">${escapeHtml(ep.episode)}</span>
+          </div>
+        </div>
+      </li>
+    `
+    )
+    .join('');
