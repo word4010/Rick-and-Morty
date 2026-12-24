@@ -1,0 +1,75 @@
+@use '../utils/variebles' as *;
+
+.footer__items {
+  padding: 64px 104px 0;
+  width: 1184px;
+  height: 135px;
+  display: flex;
+  align-items: center;
+}
+
+.footer__image {
+  width: 225px;
+  height: 135px;
+  margin-right: 331px;
+}
+
+.footer__texts {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-right: 252px;
+}
+
+.footer__text {
+  font-family: $font-family;
+  font-size: 16px;
+  font-weight: 600;
+  color: $color-text-primary;
+  margin: 0 0 12px;
+  transition: color 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
+
+.footer__socials {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.footer__icon {
+  width: 54px;
+  height: 54px;
+  box-sizing: border-box;
+  border: 1px solid #d9d9d9;
+  border-radius: 12px;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+.footer__icon:hover {
+  border-color: $color-accent;
+  background-color: $color-accent;
+}
+
+.footer-subtext {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $font-family;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 18px;
+  padding-bottom: 16px;
+  padding-top: 100px;
+  transition: color 0.3s ease;
+  cursor: pointer;
+
+  &:hover {
+    color: $color-accent;
+  }
+}
