@@ -7,7 +7,7 @@
                     <input type="search" id="episode-name-input" name="name"
                         class="filters__input filters__input--accent" placeholder="Enter name" autocomplete="off" />
                     <svg class="filters__icon" width="18" height="18" aria-hidden="true">
-                        <use href="./img/symbol-defs.svg#icon-icon-search"></use>
+                        <use href="./img/symbol-defs.svg#icon-search"></use>
                     </svg>
                 </div>
             </div>
@@ -25,7 +25,7 @@
                         <option value="S06">6 season</option>
                     </select>
                     <svg class="filters__arrow" width="18" height="18" aria-hidden="true">
-                        <use href="./img/symbol-defs.svg#icon-icon-arrow-down"></use>
+                        <use href="./img/symbol-defs.svg#icon-arrow-down"></use>
                     </svg>
                 </div>
             </div>
@@ -34,13 +34,12 @@
         <ul class="card-grid episodes-list" data-episodes-list></ul>
 
         <div class="empty-state episodes-empty" data-episodes-empty hidden>
+            <img src="./img/smth-wrong.png" alt="Oops! Something went wrong" class="empty-state__img" />
             <p class="empty-state__text">Oops! Try looking for something else...</p>
         </div>
 
-        <div class="catalog__actions">
-            <button type="button" class="btn btn--primary catalog__load-more" data-episodes-load-more>
-                Load more
-            </button>
+        <div class="catalog__sentinel" data-episodes-sentinel>
+            <div class="catalog__loader" data-episodes-loader hidden aria-label="Loading more episodes"></div>
         </div>
     </div>
 </section>

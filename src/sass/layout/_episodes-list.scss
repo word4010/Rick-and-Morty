@@ -18,6 +18,9 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     display: flex;
     flex-direction: column;
     gap: 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
 
     >li {
         width: 100%;
@@ -44,6 +47,7 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .episode-card {
+    position: relative;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -53,10 +57,36 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     border: 2px solid $color-accent;
     border-radius: 18px;
     background-color: $color-bg-dark;
+    background-image:
+        linear-gradient(180deg, rgba($color-bg-dark, 0.25) 0%, rgba($color-bg-dark, 0.78) 100%),
+        var(--episode-bg);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
     color: $color-text-white;
+    overflow: hidden;
     transition:
         border-color 280ms $ease-spring,
         box-shadow 320ms $ease-spring;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: var(--episode-bg);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        filter: saturate(1.25) contrast(1.08) brightness(1.08);
+        opacity: 0.55;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    >* {
+        position: relative;
+        z-index: 1;
+    }
 }
 
 .episode-card__title {
@@ -65,7 +95,7 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    margin-bottom: 16px;
+    margin: 0 0 16px;
     font-family: $font-family;
     font-size: 16px;
     font-weight: 600;
@@ -92,7 +122,7 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     font-size: 12px;
     font-weight: 400;
     line-height: 1.2;
-    color: rgba($color-text-white, 0.5);
+    color: rgba($color-text-white, 0.65);
 }
 
 .episode-card__value {
