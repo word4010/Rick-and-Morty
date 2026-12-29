@@ -45,8 +45,7 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     border-radius: 50%;
     background-color: transparent;
     color: $color-accent;
-    font-size: 26px;
-    line-height: 1;
+    font-size: 0;
     cursor: pointer;
     transition:
         color 250ms $ease-spring,
@@ -54,11 +53,25 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
         background-color 250ms $ease-spring;
 
     svg {
-        display: block;
-        width: 22px;
-        height: 22px;
-        stroke: currentColor;
-        fill: none;
+        display: none;
+    }
+
+    &::before,
+    &::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background-color: currentColor;
+    }
+
+    &::before {
+        transform: rotate(45deg);
+    }
+
+    &::after {
+        transform: rotate(-45deg);
     }
 
     &:hover,
@@ -208,9 +221,9 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
         width: 36px;
         height: 36px;
 
-        svg {
-            width: 24px;
-            height: 24px;
+        &::before,
+        &::after {
+            width: 22px;
         }
     }
 

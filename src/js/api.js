@@ -15,36 +15,74 @@ const buildUrl = (endpoint, params = {}) => {
   return url.toString();
 };
 
-const fetchJson = async (url, { emptyOn404 = false } = {}) => {
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+const fetchJson = async (
+  url,
+  { emptyOn404 = false, retries = 2, timeout = 8000, signal } = {}
+) => {
   if (responseCache.has(url)) {
     return responseCache.get(url);
   }
 
-  const response = await fetch(url);
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), timeout);
 
-  if (response.status === 404 && emptyOn404) {
-    const empty = {
-      results: [],
-      info: { count: 0, pages: 0, next: null, prev: null },
-    };
-    responseCache.set(url, empty);
-    return empty;
+    const onExternalAbort = () => controller.abort();
+    if (signal) {
+      if (signal.aborted) {
+        clearTimeout(timeoutId);
+        throw new DOMException('Aborted', 'AbortError');
+      }
+      signal.addEventListener('abort', onExternalAbort, { once: true });
+    }
+
+    try {
+      const response = await fetch(url, { signal: controller.signal });
+
+      if (response.status === 404 && emptyOn404) {
+        const empty = {
+          results: [],
+          info: { count: 0, pages: 0, next: null, prev: null },
+        };
+        responseCache.set(url, empty);
+        return empty;
+      }
+
+      if ((response.status === 429 || response.status >= 500) && attempt < retries) {
+        await sleep(600 * (attempt + 1));
+        continue;
+      }
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} for ${url}`);
+      }
+
+      const data = await response.json();
+      responseCache.set(url, data);
+      return data;
+    } catch (error) {
+      if (signal?.aborted) {
+        throw error;
+      }
+      if (attempt < retries) {
+        await sleep(600 * (attempt + 1));
+        continue;
+      }
+      throw error;
+    } finally {
+      clearTimeout(timeoutId);
+      signal?.removeEventListener('abort', onExternalAbort);
+    }
   }
-
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} for ${url}`);
-  }
-
-  const data = await response.json();
-  responseCache.set(url, data);
-  return data;
 };
 
-export const fetchCharacters = (params = {}) =>
-  fetchJson(buildUrl('/character', params), { emptyOn404: true });
+export const fetchCharacters = (params = {}, options = {}) =>
+  fetchJson(buildUrl('/character', params), { emptyOn404: true, ...options });
 
-export const fetchEpisodes = (params = {}) =>
-  fetchJson(buildUrl('/episode', params), { emptyOn404: true });
+export const fetchEpisodes = (params = {}, options = {}) =>
+  fetchJson(buildUrl('/episode', params), { emptyOn404: true, ...options });
 
 export const fetchCharacterById = (id) =>
   fetchJson(`${BASE_URL}/character/${id}`);

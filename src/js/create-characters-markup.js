@@ -1,10 +1,13 @@
+const HTML_ENTITIES = {
+  '&': '\u0026amp;',
+  '<': '\u0026lt;',
+  '>': '\u0026gt;',
+  '"': '\u0026quot;',
+  "'": '\u0026#39;',
+};
+
 const escapeHtml = (value = '') =>
-  String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
+  String(value).replace(/[&<>"']/g, (char) => HTML_ENTITIES[char]);
 
 export const createCharactersMarkup = (characters = []) =>
   characters
@@ -14,7 +17,7 @@ export const createCharactersMarkup = (characters = []) =>
         <div class="character-card__thumb is-loading">
           <img
             class="character-card__img"
-            src="${escapeHtml(character.image)}"
+            data-src="${escapeHtml(character.image)}"
             alt="${escapeHtml(character.name)}"
             width="300"
             height="300"

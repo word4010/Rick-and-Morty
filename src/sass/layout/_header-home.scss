@@ -1,0 +1,86 @@
+@use "../utils/variebles" as *;
+
+$ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+.header-home {
+    background-color: $color-bg-dark;
+    padding: 20px 0 12px;
+}
+
+.header-home__container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.header-home__list {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.header-home__link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba($color-text-white, 0.5);
+    background-color: transparent;
+    color: $color-text-white;
+    font-family: $font-family;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.29;
+    text-decoration: none;
+    transition:
+        background-color 280ms $ease-spring,
+        border-color 280ms $ease-spring,
+        color 280ms $ease-spring,
+        transform 240ms $ease-spring,
+        box-shadow 280ms $ease-spring;
+
+    &:hover,
+    &:focus-visible {
+        background-color: $color-accent-hover;
+        border-color: $color-accent-hover;
+        color: $color-text-primary;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba($color-accent-hover, 0.35);
+        outline: none;
+    }
+
+    &:active {
+        transform: translateY(0) scale(0.97);
+    }
+}
+
+.header-home__link--accent {
+    background-color: $color-accent;
+    border-color: $color-accent;
+    color: $color-text-primary;
+}
+
+@media (min-width: 768px) {
+    .header-home {
+        padding: 24px 0 16px;
+    }
+
+    .header-home__list {
+        gap: 12px;
+    }
+
+    .header-home__link {
+        padding: 12px 24px;
+        font-size: 16px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .header-home {
+        padding: 28px 0 16px;
+    }
+}

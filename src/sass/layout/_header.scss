@@ -1,0 +1,61 @@
+@use "../utils/variebles" as *;
+
+$ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+.header {
+    background-color: $color-bg-dark;
+    padding: 20px 0 12px;
+}
+
+.header__container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.header__logo-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    transition:
+        transform 280ms $ease-spring,
+        filter 280ms $ease-spring;
+
+    &:hover,
+    &:focus-visible {
+        transform: scale(1.04);
+        filter: drop-shadow(0 0 10px rgba($color-accent, 0.45));
+        outline: none;
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+.header__logo {
+    display: block;
+    width: 112px;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (min-width: 768px) {
+    .header {
+        padding: 24px 0 16px;
+    }
+
+    .header__logo {
+        width: 136px;
+    }
+}
+
+@media (min-width: 1280px) {
+    .header {
+        padding: 28px 0 16px;
+    }
+
+    .header__logo {
+        width: 152px;
+    }
+}

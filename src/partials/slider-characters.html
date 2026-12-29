@@ -1,64 +1,86 @@
-<section class="characters">
+<section class="main-characters" id="main-characters" aria-labelledby="main-characters-title">
+    <div class="container">
+        <h2 id="main-characters-title" class="main-characters__title">
+            <span class="main-characters__title-pill">Main</span> characters
+        </h2>
 
-    <h2 class="characters-title">
-        <span>Main</span> characters
-    </h2>
+        <div class="main-characters__wrapper">
+            <div class="main-characters__media">
+                <img src="./img/Home/slider-characters/rick-character-slider@1x.jpg" srcset="
+                ./img/Home/slider-characters/rick-character-slider@1x.jpg 1x,
+                ./img/Home/slider-characters/rick-character-slider@2x.jpg 2x,
+                ./img/Home/slider-characters/rick-character-slider@3x.jpg 3x
+              " alt="Rick Sanchez" class="main-characters__img is-active" data-character-img="rick" />
+                <img src="./img/Home/slider-characters/morty-character-slider@1x.jpg" srcset="
+                ./img/Home/slider-characters/morty-character-slider@1x.jpg 1x,
+                ./img/Home/slider-characters/morty-character-slider@2x.jpg 2x,
+                ./img/Home/slider-characters/morty-character-slider@3x.jpg 3x
+              " alt="Morty Smith" class="main-characters__img" data-character-img="morty" />
+                <img src="./img/Home/slider-characters/girl1-character-slider@1x.jpg" srcset="
+                ./img/Home/slider-characters/girl1-character-slider@1x.jpg 1x,
+                ./img/Home/slider-characters/girl1-character-slider@2x.jpg 2x,
+                ./img/Home/slider-characters/girl1-character-slider@3x.jpg 3x
+              " alt="Summer Smith" class="main-characters__img" data-character-img="summer" />
+                <img src="./img/Home/slider-characters/girl2-character-slider@1x.jpg" srcset="
+                ./img/Home/slider-characters/girl2-character-slider@1x.jpg 1x,
+                ./img/Home/slider-characters/girl2-character-slider@2x.jpg 2x,
+                ./img/Home/slider-characters/girl2-character-slider@3x.jpg 3x
+              " alt="Beth Smith" class="main-characters__img" data-character-img="beth" />
+                <img src="./img/Home/slider-characters/boy-character-slider@1x.jpg" srcset="
+                ./img/Home/slider-characters/boy-character-slider@1x.jpg 1x,
+                ./img/Home/slider-characters/boy-character-slider@2x.jpg 2x,
+                ./img/Home/slider-characters/boy-character-slider@3x.jpg 3x
+              " alt="Jerry Smith" class="main-characters__img" data-character-img="jerry" />
+            </div>
 
-    <div class="characters-slider">
+            <ul class="main-characters__list">
+                <li class="main-characters__item is-active" data-character="rick">
+                    <button type="button" class="main-characters__btn">
+                        <h3 class="main-characters__name">Rick Sanchez</h3>
+                        <p class="main-characters__desc">
+                            Rick Sanchez is a brilliant but deeply troubled scientist and one of the main characters in
+                            the animated TV show Rick and Morty.
+                        </p>
+                    </button>
+                </li>
 
-        <div class="main-slide">
-             <img src="./img/Characters/rick-mobile.png" alt="Rick Sanchez">
+                <li class="main-characters__item" data-character="morty">
+                    <button type="button" class="main-characters__btn">
+                        <h3 class="main-characters__name">Morty Smith</h3>
+                        <p class="main-characters__desc">
+                            Morty Smith is the other main character in the animated TV show Rick and Morty. He is Rick's
+                            grandson.
+                        </p>
+                    </button>
+                </li>
+
+                <li class="main-characters__item" data-character="summer">
+                    <button type="button" class="main-characters__btn">
+                        <h3 class="main-characters__name">Summer Smith</h3>
+                        <p class="main-characters__desc">
+                            Summer Smith is Morty's older sister and one of the main characters in Rick and Morty.
+                        </p>
+                    </button>
+                </li>
+
+                <li class="main-characters__item" data-character="beth">
+                    <button type="button" class="main-characters__btn">
+                        <h3 class="main-characters__name">Beth Smith</h3>
+                        <p class="main-characters__desc">
+                            Beth is Rick's daughter and Morty and Summer's mother.
+                        </p>
+                    </button>
+                </li>
+
+                <li class="main-characters__item" data-character="jerry">
+                    <button type="button" class="main-characters__btn">
+                        <h3 class="main-characters__name">Jerry Smith</h3>
+                        <p class="main-characters__desc">
+                            Jerry is Beth's husband and the father of Summer and Morty Smith.
+                        </p>
+                    </button>
+                </li>
+            </ul>
         </div>
-
-        <div class="side-slides">
-
-            <div class="slide">
-                <img src="./img/morty-mobile.png" alt="Morty Smith">
-            </div>
-
-            <div class="slide">
-                <img src="./img/beth-mobile.png" alt="Beth Smith">
-            </div>
-
-            <div class="slide">
-                <img src="./img/summer-mobile.png" alt="Summer Smith">
-            </div>
-
-            <div class="slide">
-                <img src="./img/jerry-mobile.png" alt="Jerry Smith">
-            </div>
-
-        </div>
-
     </div>
-
-    <div class="characters-content">
-
-        <div class="character">
-            <h3>Rick Sanchez</h3>
-            <p>Rick Sanchez is a brilliant but deeply troubled scientist and one of the main characters in the animated TV show Rick and Morty.</p>
-        </div>
-
-        <div class="character">
-            <h3>Morty Smith</h3>
-            <p>Morty Smith is the other main character in the animated TV show Rick and Morty. He is Rick's grandson.</p>
-        </div>
-
-        <div class="character">
-            <h3>Summer Smith</h3>
-            <p>Summer Smith is Morty's older sister and one of the main characters in Rick and Morty.</p>
-        </div>
-
-        <div class="character">
-            <h3>Beth Smith</h3>
-            <p>Beth is Rick's daughter and Morty and Summer's mother.</p>
-        </div>
-
-        <div class="character">
-            <h3>Jerry Smith</h3>
-            <p>Jerry is Beth's husband and the father of Summer and Morty Smith.</p>
-        </div>
-
-    </div>
-
 </section>
