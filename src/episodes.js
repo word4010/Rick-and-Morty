@@ -1,6 +1,7 @@
 import { fetchEpisodes } from './js/api.js';
 import { createEpisodesMarkup } from './js/create-episodes-markup.js';
 import { initModalsListeners, openEpisodeModal } from './js/modals.js';
+import { initTagsDrag } from './js/tags-drag.js';
 
 const NAME_REGEX = /^[a-zA-Z0-9\s.'-]*$/;
 
@@ -135,3 +136,5 @@ refs.list?.addEventListener('click', (event) => {
 
 initModalsListeners();
 loadPage(true);
+
+initTagsDrag();
