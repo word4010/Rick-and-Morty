@@ -1,29 +1,61 @@
 import Swiper from 'swiper';
-import { Autoplay } from 'swiper/modules';
-
+import { Autoplay, Mousewheel } from 'swiper/modules';
 import 'swiper/css';
 
-const swiper = new Swiper('.mySwiper', {
-  modules: [Autoplay],
+const sliderEl = document.querySelector('.js-gallary-swiper');
 
-  slidesPerView: 1.5,
-  spaceBetween: 15,
+if (sliderEl) {
+  if (sliderEl.swiper) {
+    sliderEl.swiper.destroy(true, true);
+  }
 
-  loop: true,
+  const wrapperEl = sliderEl.querySelector('.swiper-wrapper');
 
-  autoplay: {
-    delay: 1000,
-    disableOnInteraction: false,
-  },
 
-  centeredSlides: true,
+  if (wrapperEl && !sliderEl.dataset.cloned) {
+    const originals = Array.from(wrapperEl.children);
+    if (originals.length > 0) {
+      while (wrapperEl.children.length < 16) {
+        const clones = originals.map((slide) => slide.cloneNode(true));
+        wrapperEl.append(...clones);
+      }
+    }
+    sliderEl.dataset.cloned = 'true';
+  }
 
-  breakpoints: {
-    468: {
-      slidesPerView: 2,
+  new Swiper(sliderEl, {
+    modules: [Autoplay, Mousewheel],
+    slidesPerView: 1.4,
+    spaceBetween: 16,
+    centeredSlides: true,
+    loop: true,
+    loopAdditionalSlides: 2,
+    loopPreventsSliding: true, 
+    grabCursor: true,
+    speed: 450,
+    mousewheel: {
+      forceToAxis: true,
+      thresholdDelta: 20,
+      thresholdTime: 450, 
     },
-    768: {
-      slidesPerView: 3,
+    autoplay: {
+      delay: 3000,
+      disableOnInteraction: true, 
+      pauseOnMouseEnter: true,
     },
-  },
-});
+    breakpoints: {
+      768: {
+        slidesPerView: 2.4,
+        spaceBetween: 24,
+      },
+      1280: {
+        slidesPerView: 3.4,
+        spaceBetween: 32,
+      },
+      1440: {
+        slidesPerView: 4,
+        spaceBetween: 32,
+      },
+    },
+  });
+}

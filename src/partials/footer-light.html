@@ -1,35 +1,44 @@
-<section class="footer__dark footer">
+<footer class="footer-light" id="footer" aria-label="Footer">
   <div class="container">
-    <div class="footer__items">
-      <img
-        class="footer__image"
-        src="./img/Episodes/hero-section/footerRickAndMorty.svg"
-        alt="Rick-And-Morty"
-        width="225"
-        height="135"
-      />
-<div class="group__1">
-      <div class="footer__texts">
-        <a class="footer__characters footer__text" href="./characters.html">Characters</a>
-        <a class="footer__episodes footer__text" href="./episodes.html">Episodes</a>
-      </div>
+    <div class="footer-light__items">
+      <a href="./index.html" class="footer-light__logo-link" aria-label="Rick and Morty home">
+        <img class="footer-light__image" src="./img/Episodes/hero-section/footerRickAndMorty.svg" alt="Rick and Morty"
+          width="225" height="135" />
+      </a>
 
-      <div class="footer__socials">
-        <svg class="footer__icon" >
-          <use href="./img/symbol-defs.svg#icon-facebook"></use>
-        </svg>
+      <nav class="footer-light__texts" aria-label="Footer navigation">
+        <a class="footer-light__text" href="./characters.html">Characters</a>
+        <a class="footer-light__text" href="./episodes.html">Episodes</a>
+      </nav>
 
-        <svg class="footer__icon" >
-          <use href="./img/symbol-defs.svg#icon-twitter"></use>
-        </svg>
-
-        <svg class="footer__icon" >
-          <use href="./img/symbol-defs.svg#icon-instagram"></use>
-        </svg>
-      </div>
-      </div>
+      <ul class="footer-light__socials">
+        <li>
+          <a href="https://facebook.com" class="footer-light__social-link" target="_blank" rel="noopener noreferrer"
+            aria-label="Facebook">
+            <svg class="footer-light__icon" width="24" height="24">
+              <use href="./img/symbol-defs.svg#icon-facebook"></use>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://twitter.com" class="footer-light__social-link" target="_blank" rel="noopener noreferrer"
+            aria-label="Twitter">
+            <svg class="footer-light__icon" width="24" height="24">
+              <use href="./img/symbol-defs.svg#icon-twitter"></use>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://instagram.com" class="footer-light__social-link" target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram">
+            <svg class="footer-light__icon" width="24" height="24">
+              <use href="./img/symbol-defs.svg#icon-instagram"></use>
+            </svg>
+          </a>
+        </li>
+      </ul>
     </div>
 
-    <p class="footer-subtext">Privacy Policy Public Offering Agreement</p>
+    <p class="footer-light__subtext">Privacy Policy Public Offering Agreement</p>
   </div>
-</section>
+</footer>

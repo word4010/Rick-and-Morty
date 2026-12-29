@@ -9,17 +9,17 @@
 <symbol id="icon-twitter" viewBox="0 0 32 32">
 <path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="1.1429" d="M22.286 10.857c-0.547 0.386-1.153 0.681-1.794 0.874-0.344-0.396-0.802-0.676-1.31-0.803s-1.044-0.095-1.534 0.092-0.911 0.52-1.205 0.954c-0.295 0.434-0.449 0.948-0.442 1.472v0.571c-1.004 0.026-1.999-0.197-2.897-0.648s-1.669-1.118-2.246-1.94c0 0-2.286 5.143 2.857 7.429-1.177 0.799-2.579 1.199-4 1.143 5.143 2.857 11.429 0 11.429-6.571-0-0.159-0.016-0.318-0.046-0.474 0.583-0.575 0.995-1.301 1.189-2.097z"></path>
 </symbol>
-<symbol id="icon-icon-arrow-down" viewBox="0 0 32 32">
+<symbol id="icon-arrow-down" viewBox="0 0 32 32">
 <path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="3.5556" d="M8 12l8 8 8-8"></path>
 </symbol>
-<symbol id="icon-icon-arrow-up" viewBox="0 0 32 32">
+<symbol id="icon-arrow-up" viewBox="0 0 32 32">
 <path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="3.5556" d="M24 20l-8-8-8 8"></path>
 </symbol>
-<symbol id="icon-icon-main-arrow-down" viewBox="0 0 32 32">
+<symbol id="icon-main-arrow-down" viewBox="0 0 32 32">
 <path stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="0.4444" d="M31.778 16c0 8.714-7.064 15.778-15.778 15.778s-15.778-7.064-15.778-15.778c0-8.714 7.064-15.778 15.778-15.778s15.778 7.064 15.778 15.778z"></path>
 <path stroke-linejoin="miter" stroke-linecap="butt" stroke-miterlimit="4" stroke-width="0.4444" d="M23.111 15.95l-7.111 7.161-7.111-7.161M16 23.111v-14.222"></path>
 </symbol>
-<symbol id="icon-icon-search" viewBox="0 0 32 32">
+<symbol id="icon-search" viewBox="0 0 32 32">
 <path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="2.6667" d="M25.333 14.667c0 5.891-4.776 10.667-10.667 10.667s-10.667-4.776-10.667-10.667c0-5.891 4.776-10.667 10.667-10.667s10.667 4.776 10.667 10.667z"></path>
 <path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="4" stroke-width="2.6667" d="M28 28l-5.8-5.8"></path>
 </symbol>

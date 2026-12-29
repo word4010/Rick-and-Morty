@@ -4,6 +4,7 @@
 @use "./base/container";
 
 @use "./layout/header";
+@use "./layout/header-home";
 @use "./layout/hero-home";
 @use "./layout/hero-characters";
 @use "./layout/hero-episodes";
@@ -14,3 +15,4 @@
 @use "./layout/gallary";
 @use "./layout/slider-characters";
 @use "./layout/footer-light";
+@use "./layout/footer-dark";
