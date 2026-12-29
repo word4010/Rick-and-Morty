@@ -15,14 +15,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Poppins&display=swap"
         rel="stylesheet" />
     
-  <script type="module" crossorigin src="/Rick-and-Morty/assets/characters-dadff82c.js"></script>
-  <link rel="modulepreload" crossorigin href="/Rick-and-Morty/assets/main-91149c3b.js">
-  <link rel="modulepreload" crossorigin href="/Rick-and-Morty/assets/modals-1354eb2c.js">
-  <link rel="stylesheet" href="/Rick-and-Morty/assets/main-ae815a82.css">
+  <script type="module" crossorigin src="/Rick-and-Morty/assets/characters-e14197ff.js"></script>
+  <link rel="modulepreload" crossorigin href="/Rick-and-Morty/assets/tags-drag-1d4a4a0e.js">
+  <link rel="modulepreload" crossorigin href="/Rick-and-Morty/assets/modals-c4b6ec24.js">
+  <link rel="stylesheet" href="/Rick-and-Morty/assets/tags-drag-a98fd49d.css">
 </head>
 
 <body>
-    
+    <header class="header">
+    <div class="container header__container">
+        <a href="./index.html" class="header__logo-link" aria-label="Back to home page">
+            <img src="/Rick-and-Morty/assets/logo-hero-home@1x-b73f2825.png" srcset="/Rick-and-Morty/assets/logo-hero-home@1x-b73f2825.png 1x, /Rick-and-Morty/assets/logo-hero-home@2x-6f5f6ed5.png 2x, /Rick-and-Morty/assets/logo-hero-home@3x-d2147e83.png 3x" alt="Rick and Morty" class="header__logo" width="136" height="48" loading="eager" />
+        </a>
+    </div>
+</header>
     <section class="hero hero-characters" aria-labelledby="characters-hero-title">
     <div class="container hero__container">
         <div class="hero__content">
@@ -37,28 +43,32 @@
 
         <div class="hero__media">
             <div class="hero__frame hero__frame--accent">
-                <img src="../img/Characters/hero-section/characters-hero@1x.png" srcset="
-            ../img/Characters/hero-section/characters-hero@1x.png 1x,
-            ../img/Characters/hero-section/characters-hero@2x.png 2x,
-            ../img/Characters/hero-section/characters-hero@3x.png 3x
+                <img src="./img/Characters/hero-section/characters-hero@1x.png" srcset="
+            ./img/Characters/hero-section/characters-hero@1x.png 1x,
+            ./img/Characters/hero-section/characters-hero@2x.png 2x,
+            ./img/Characters/hero-section/characters-hero@3x.png 3x
           " alt="Rick Sanchez holding a portal gun" class="hero__img" loading="eager" />
             </div>
         </div>
     </div>
-
-    <div class="tags-ribbon" aria-hidden="true">
-        <ul class="tags-ribbon__list">
-            <li class="tags-ribbon__item tags-ribbon__item--light">Sitcom</li>
-            <li class="tags-ribbon__item tags-ribbon__item--dark">the adventures</li>
-            <li class="tags-ribbon__item tags-ribbon__item--accent">Justin Roiland</li>
-            <li class="tags-ribbon__item tags-ribbon__item--dark">Rick and Morty</li>
-            <li class="tags-ribbon__item tags-ribbon__item--accent">creative</li>
-            <li class="tags-ribbon__item tags-ribbon__item--light">Animated</li>
-            <li class="tags-ribbon__item tags-ribbon__item--dark">superpower</li>
-            <li class="tags-ribbon__item tags-ribbon__item--accent">comics</li>
-        </ul>
-    </div>
 </section>
+
+<div class="tags-ribbon" aria-hidden="true">
+    <ul class="tags-ribbon__list">
+        <li class="tags-ribbon__item tags-ribbon__item--light tags-ribbon__item--1">Sitcom</li>
+        <li class="tags-ribbon__item tags-ribbon__item--accent tags-ribbon__item--2">Animated</li>
+        <li class="tags-ribbon__item tags-ribbon__item--dark tags-ribbon__item--3">the adventures</li>
+        <li class="tags-ribbon__item tags-ribbon__item--accent tags-ribbon__item--4">superpower</li>
+        <li class="tags-ribbon__item tags-ribbon__item--dark tags-ribbon__item--5">Justin Roiland</li>
+        <li class="tags-ribbon__item tags-ribbon__item--accent tags-ribbon__item--6">creative</li>
+        <li class="tags-ribbon__item tags-ribbon__item--light tags-ribbon__item--7">comics</li>
+        <li class="tags-ribbon__item tags-ribbon__item--dark tags-ribbon__item--8">Amazing!</li>
+        <li class="tags-ribbon__item tags-ribbon__item--accent tags-ribbon__item--9">Rick and Morty</li>
+        <li class="tags-ribbon__item tags-ribbon__item--light tags-ribbon__item--10">characters</li>
+        <li class="tags-ribbon__item tags-ribbon__item--dark tags-ribbon__item--11">follows</li>
+        <li class="tags-ribbon__item tags-ribbon__item--accent tags-ribbon__item--12">Whoa</li>
+    </ul>
+</div>
     <section class="catalog characters-section" aria-label="Characters catalog">
     <div class="container catalog__container">
         <form class="filters characters-filters" role="search" aria-label="Filter characters">
@@ -139,41 +149,50 @@
         </div>
     </div>
 </section>
-    <section class="footer__dark footer">
-  <div class="container">
-    <div class="footer__items">
-      <img
-        class="footer__image"
-        src="/Rick-and-Morty/assets/footerRickAndMorty-1c2b8bea.svg"
-        alt="Rick-And-Morty"
-        width="225"
-        height="135"
-      />
+    <footer class="footer-dark" id="footer" aria-label="Footer">
+    <div class="container">
+        <div class="footer-dark__items">
+            <a href="./index.html" class="footer-dark__logo-link" aria-label="Rick and Morty home">
+                <img class="footer-dark__image" src="/Rick-and-Morty/assets/footerRickAndMorty-1c2b8bea.svg"
+                    alt="Rick and Morty" width="225" height="135" />
+            </a>
 
-      <div class="footer__texts">
-        <a class="footer__characters footer__text" href="./characters.html">Characters</a>
-        <a class="footer__episodes footer__text" href="./episodes.html">Episodes</a>
-      </div>
+            <nav class="footer-dark__texts" aria-label="Footer navigation">
+                <a class="footer-dark__text" href="./characters.html">Characters</a>
+                <a class="footer-dark__text" href="./episodes.html">Episodes</a>
+            </nav>
 
-      <div class="footer__socials">
-        <svg class="footer__icon" >
-          <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-facebook"></use>
-        </svg>
+            <ul class="footer-dark__socials">
+                <li>
+                    <a href="https://facebook.com" class="footer-dark__social-link" target="_blank"
+                        rel="noopener noreferrer" aria-label="Facebook">
+                        <svg class="footer-dark__icon" width="24" height="24">
+                            <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-facebook"></use>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://twitter.com" class="footer-dark__social-link" target="_blank"
+                        rel="noopener noreferrer" aria-label="Twitter">
+                        <svg class="footer-dark__icon" width="24" height="24">
+                            <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-twitter"></use>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://instagram.com" class="footer-dark__social-link" target="_blank"
+                        rel="noopener noreferrer" aria-label="Instagram">
+                        <svg class="footer-dark__icon" width="24" height="24">
+                            <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-instagram"></use>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
+        </div>
 
-        <svg class="footer__icon" >
-          <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-twitter"></use>
-        </svg>
-
-        <svg class="footer__icon" >
-          <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-instagram"></use>
-        </svg>
-      </div>
+        <p class="footer-dark__subtext">Privacy Policy Public Offering Agreement</p>
     </div>
-
-    <p class="footer-subtext">Privacy Policy Public Offering Agreement</p>
-  </div>
-</section>
-
+</footer>
     <div class="backdrop is-hidden" data-character-modal>
     <div class="modal modal--character" role="dialog" aria-modal="true" aria-label="Character details">
         <button type="button" class="modal__close" data-modal-close aria-label="Close modal">

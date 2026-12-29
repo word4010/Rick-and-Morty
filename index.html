@@ -15,131 +15,264 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Poppins&display=swap"
     rel="stylesheet" />
   
-  <script type="module" crossorigin src="/Rick-and-Morty/assets/index-037a91b7.js"></script>
-  <link rel="modulepreload" crossorigin href="/Rick-and-Morty/assets/main-91149c3b.js">
-  <link rel="stylesheet" href="/Rick-and-Morty/assets/main-ae815a82.css">
+  <script type="module" crossorigin src="/Rick-and-Morty/assets/index-591c1623.js"></script>
+  <link rel="modulepreload" crossorigin href="/Rick-and-Morty/assets/tags-drag-1d4a4a0e.js">
+  <link rel="stylesheet" href="/Rick-and-Morty/assets/tags-drag-a98fd49d.css">
   <link rel="stylesheet" href="/Rick-and-Morty/assets/index-0705b292.css">
 </head>
 
 <body>
-  
-  
-  <section class="characters">
-
-    <h2 class="characters-title">
-        <span>Main</span> characters
-    </h2>
-
-    <div class="characters-slider">
-
-        <div class="main-slide">
-             <img src="./img/Characters/rick-mobile.png" alt="Rick Sanchez">
-        </div>
-
-        <div class="side-slides">
-
-            <div class="slide">
-                <img src="./img/morty-mobile.png" alt="Morty Smith">
-            </div>
-
-            <div class="slide">
-                <img src="./img/beth-mobile.png" alt="Beth Smith">
-            </div>
-
-            <div class="slide">
-                <img src="./img/summer-mobile.png" alt="Summer Smith">
-            </div>
-
-            <div class="slide">
-                <img src="./img/jerry-mobile.png" alt="Jerry Smith">
-            </div>
-
-        </div>
-
+  <header class="header-home">
+    <div class="container header-home__container">
+        <nav class="header-home__nav" aria-label="Main navigation">
+            <ul class="header-home__list">
+                <li class="header-home__item">
+                    <a href="./characters.html" class="header-home__link header-home__link--accent">
+                        Characters
+                    </a>
+                </li>
+                <li class="header-home__item">
+                    <a href="./episodes.html" class="header-home__link">
+                        Episodes
+                    </a>
+                </li>
+            </ul>
+        </nav>
     </div>
+</header>
+  <section class="hero-home" aria-label="Rick and Morty hero">
+    <div class="hero-home__top">
+        <div class="container hero-home__container">
+            <div class="hero-home__visual">
+                <img src="/Rick-and-Morty/assets/hero-home-img@1x-e7b34322.png" srcset="/Rick-and-Morty/assets/hero-home-img@1x-e7b34322.png 1x, /Rick-and-Morty/assets/hero-home-img@2x-c322a65a.png 2x, /Rick-and-Morty/assets/hero-home-img@3x-072b49af.png 3x" alt="Group of characters from Rick and Morty" class="hero__img" loading="eager" />
+                <img src="/Rick-and-Morty/assets/logo-hero-home@1x-b73f2825.png" srcset="/Rick-and-Morty/assets/logo-hero-home@1x-b73f2825.png 1x, /Rick-and-Morty/assets/logo-hero-home@2x-6f5f6ed5.png 2x, /Rick-and-Morty/assets/logo-hero-home@3x-d2147e83.png 3x" alt="Rick and Morty logo" class="hero-home__logo" loading="eager" />
+            </div>
 
-    <div class="characters-content">
+            <p class="hero-home__text">
+                If you're a fan of Rick and Morty, you don't want to miss out on our app!
+                Start exploring the endless possibilities of Rick and Morty!
+            </p>
 
-        <div class="character">
-            <h3>Rick Sanchez</h3>
-            <p>Rick Sanchez is a brilliant but deeply troubled scientist and one of the main characters in the animated TV show Rick and Morty.</p>
+            <a href="#footer" class="hero-home__scroll" aria-label="Scroll to gallery">
+                <svg class="hero-home__scroll-icon" width="60" height="60" aria-hidden="true">
+                    <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-main-arrow-down"></use>
+                </svg>
+            </a>
         </div>
-
-        <div class="character">
-            <h3>Morty Smith</h3>
-            <p>Morty Smith is the other main character in the animated TV show Rick and Morty. He is Rick's grandson.</p>
-        </div>
-
-        <div class="character">
-            <h3>Summer Smith</h3>
-            <p>Summer Smith is Morty's older sister and one of the main characters in Rick and Morty.</p>
-        </div>
-
-        <div class="character">
-            <h3>Beth Smith</h3>
-            <p>Beth is Rick's daughter and Morty and Summer's mother.</p>
-        </div>
-
-        <div class="character">
-            <h3>Jerry Smith</h3>
-            <p>Jerry is Beth's husband and the father of Summer and Morty Smith.</p>
-        </div>
-
     </div>
-
 </section>
-  <section class="gallary">
+
+<div class="tags-ribbon" aria-hidden="true">
+    <ul class="tags-ribbon__list">
+        <li class="tags-ribbon__item tags-ribbon__item--light tags-ribbon__item--1">Sitcom</li>
+        <li class="tags-ribbon__item tags-ribbon__item--accent tags-ribbon__item--2">Animated</li>
+        <li class="tags-ribbon__item tags-ribbon__item--dark tags-ribbon__item--3">the adventures</li>
+        <li class="tags-ribbon__item tags-ribbon__item--accent tags-ribbon__item--4">superpower</li>
+        <li class="tags-ribbon__item tags-ribbon__item--dark tags-ribbon__item--5">Justin Roiland</li>
+        <li class="tags-ribbon__item tags-ribbon__item--accent tags-ribbon__item--6">creative</li>
+        <li class="tags-ribbon__item tags-ribbon__item--light tags-ribbon__item--7">comics</li>
+        <li class="tags-ribbon__item tags-ribbon__item--dark tags-ribbon__item--8">Amazing!</li>
+        <li class="tags-ribbon__item tags-ribbon__item--accent tags-ribbon__item--9">Rick and Morty</li>
+        <li class="tags-ribbon__item tags-ribbon__item--light tags-ribbon__item--10">characters</li>
+        <li class="tags-ribbon__item tags-ribbon__item--dark tags-ribbon__item--11">follows</li>
+        <li class="tags-ribbon__item tags-ribbon__item--accent tags-ribbon__item--12">Whoa</li>
+    </ul>
+</div>
+  <section class="main-characters" id="main-characters" aria-labelledby="main-characters-title">
     <div class="container">
-        <div class="swiper mySwiper">
-      <div class="swiper-wrapper">
-        <div class="swiper-slide">Slide 1</div>
-        <div class="swiper-slide">Slide 2</div>
-        <div class="swiper-slide">Slide 3</div>
-        <div class="swiper-slide">Slide 4</div>
-        <div class="swiper-slide">Slide 5</div>
-        <div class="swiper-slide">Slide 6</div>
-        <div class="swiper-slide">Slide 7</div>
-        <div class="swiper-slide">Slide 8</div>
-        <div class="swiper-slide">Slide 9</div>
-      </div>
-    </div>
+        <h2 id="main-characters-title" class="main-characters__title">
+            <span class="main-characters__title-pill">Main</span> characters
+        </h2>
+
+        <div class="main-characters__wrapper">
+            <div class="main-characters__media">
+                <img src="./img/Home/slider-characters/rick-character-slider@1x.jpg" srcset="
+                ./img/Home/slider-characters/rick-character-slider@1x.jpg 1x,
+                ./img/Home/slider-characters/rick-character-slider@2x.jpg 2x,
+                ./img/Home/slider-characters/rick-character-slider@3x.jpg 3x
+              " alt="Rick Sanchez" class="main-characters__img is-active" data-character-img="rick" />
+                <img src="./img/Home/slider-characters/morty-character-slider@1x.jpg" srcset="
+                ./img/Home/slider-characters/morty-character-slider@1x.jpg 1x,
+                ./img/Home/slider-characters/morty-character-slider@2x.jpg 2x,
+                ./img/Home/slider-characters/morty-character-slider@3x.jpg 3x
+              " alt="Morty Smith" class="main-characters__img" data-character-img="morty" />
+                <img src="./img/Home/slider-characters/girl1-character-slider@1x.jpg" srcset="
+                ./img/Home/slider-characters/girl1-character-slider@1x.jpg 1x,
+                ./img/Home/slider-characters/girl1-character-slider@2x.jpg 2x,
+                ./img/Home/slider-characters/girl1-character-slider@3x.jpg 3x
+              " alt="Summer Smith" class="main-characters__img" data-character-img="summer" />
+                <img src="./img/Home/slider-characters/girl2-character-slider@1x.jpg" srcset="
+                ./img/Home/slider-characters/girl2-character-slider@1x.jpg 1x,
+                ./img/Home/slider-characters/girl2-character-slider@2x.jpg 2x,
+                ./img/Home/slider-characters/girl2-character-slider@3x.jpg 3x
+              " alt="Beth Smith" class="main-characters__img" data-character-img="beth" />
+                <img src="./img/Home/slider-characters/boy-character-slider@1x.jpg" srcset="
+                ./img/Home/slider-characters/boy-character-slider@1x.jpg 1x,
+                ./img/Home/slider-characters/boy-character-slider@2x.jpg 2x,
+                ./img/Home/slider-characters/boy-character-slider@3x.jpg 3x
+              " alt="Jerry Smith" class="main-characters__img" data-character-img="jerry" />
+            </div>
+
+            <ul class="main-characters__list">
+                <li class="main-characters__item is-active" data-character="rick">
+                    <button type="button" class="main-characters__btn">
+                        <h3 class="main-characters__name">Rick Sanchez</h3>
+                        <p class="main-characters__desc">
+                            Rick Sanchez is a brilliant but deeply troubled scientist and one of the main characters in
+                            the animated TV show Rick and Morty.
+                        </p>
+                    </button>
+                </li>
+
+                <li class="main-characters__item" data-character="morty">
+                    <button type="button" class="main-characters__btn">
+                        <h3 class="main-characters__name">Morty Smith</h3>
+                        <p class="main-characters__desc">
+                            Morty Smith is the other main character in the animated TV show Rick and Morty. He is Rick's
+                            grandson.
+                        </p>
+                    </button>
+                </li>
+
+                <li class="main-characters__item" data-character="summer">
+                    <button type="button" class="main-characters__btn">
+                        <h3 class="main-characters__name">Summer Smith</h3>
+                        <p class="main-characters__desc">
+                            Summer Smith is Morty's older sister and one of the main characters in Rick and Morty.
+                        </p>
+                    </button>
+                </li>
+
+                <li class="main-characters__item" data-character="beth">
+                    <button type="button" class="main-characters__btn">
+                        <h3 class="main-characters__name">Beth Smith</h3>
+                        <p class="main-characters__desc">
+                            Beth is Rick's daughter and Morty and Summer's mother.
+                        </p>
+                    </button>
+                </li>
+
+                <li class="main-characters__item" data-character="jerry">
+                    <button type="button" class="main-characters__btn">
+                        <h3 class="main-characters__name">Jerry Smith</h3>
+                        <p class="main-characters__desc">
+                            Jerry is Beth's husband and the father of Summer and Morty Smith.
+                        </p>
+                    </button>
+                </li>
+            </ul>
+        </div>
     </div>
 </section>
-  <section class="footer__dark footer">
-  <div class="container">
-    <div class="footer__items">
-      <img
-        class="footer__image"
-        src="/Rick-and-Morty/assets/footerRickAndMorty-1c2b8bea.svg"
-        alt="Rick-And-Morty"
-        width="225"
-        height="135"
-      />
+  <section class="gallary" id="gallary" aria-labelledby="gallary-title">
+  <div class="gallary__box">
+    <div class="container">
+      <h2 id="gallary-title" class="gallary__title">
+        Ready to <span class="gallary__title-pill">explore</span> the crazy world of Rick and Morty?
+      </h2>
+    </div>
 
-      <div class="footer__texts">
-        <a class="footer__characters footer__text" href="./characters.html">Characters</a>
-        <a class="footer__episodes footer__text" href="./episodes.html">Episodes</a>
-      </div>
+    <div class="swiper gallary__slider js-gallary-swiper">
+      <div class="swiper-wrapper gallary__wrapper">
+        <div class="swiper-slide gallary__slide">
+          <div class="gallary__card">
+            <img src="/Rick-and-Morty/assets/episode-1-806ac8b8.jpg" srcset="/Rick-and-Morty/assets/episode-1-806ac8b8.jpg 1x, /Rick-and-Morty/assets/episode-1@2x-43e41a08.jpg 2x, /Rick-and-Morty/assets/episode-1@3x-c7b485c5.jpg 3x" alt="Rick and Morty scene 1" class="gallary__img" />
+          </div>
+        </div>
 
-      <div class="footer__socials">
-        <svg class="footer__icon" >
-          <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-facebook"></use>
-        </svg>
+        <div class="swiper-slide gallary__slide">
+          <div class="gallary__card">
+            <img src="/Rick-and-Morty/assets/episode-2-81e7d936.jpg" srcset="/Rick-and-Morty/assets/episode-2-81e7d936.jpg 1x, /Rick-and-Morty/assets/episode-2@2x-b2ff7814.jpg 2x, /Rick-and-Morty/assets/episode-2@3x-118d035d.jpg 3x" alt="Rick and Morty scene 2" class="gallary__img" />
+          </div>
+        </div>
 
-        <svg class="footer__icon" >
-          <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-twitter"></use>
-        </svg>
+        <div class="swiper-slide gallary__slide">
+          <div class="gallary__card">
+            <img src="/Rick-and-Morty/assets/episode-3-86a569b5.jpg" srcset="/Rick-and-Morty/assets/episode-3-86a569b5.jpg 1x, /Rick-and-Morty/assets/episode-3@2x-b9847fd0.jpg 2x, /Rick-and-Morty/assets/episode-3@3x-c9ccd01a.jpg 3x" alt="Rick and Morty scene 3" class="gallary__img" />
+          </div>
+        </div>
 
-        <svg class="footer__icon" >
-          <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-instagram"></use>
-        </svg>
+        <div class="swiper-slide gallary__slide">
+          <div class="gallary__card">
+            <img src="/Rick-and-Morty/assets/episode-4-e8d20d10.jpg" srcset="/Rick-and-Morty/assets/episode-4-e8d20d10.jpg 1x, /Rick-and-Morty/assets/episode-4@2x-16e01b5e.jpg 2x, /Rick-and-Morty/assets/episode-4@3x-b0f30af5.jpg 3x" alt="Rick and Morty scene 4" class="gallary__img" />
+          </div>
+        </div>
+
+        <div class="swiper-slide gallary__slide">
+          <div class="gallary__card">
+            <img src="/Rick-and-Morty/assets/episode-5-69df6b5e.jpg" srcset="/Rick-and-Morty/assets/episode-5-69df6b5e.jpg 1x, /Rick-and-Morty/assets/episode-5@2x-583ee721.jpg 2x, /Rick-and-Morty/assets/episode-5@3x-4b769f44.jpg 3x" alt="Rick and Morty scene 5" class="gallary__img" />
+          </div>
+        </div>
+
+        <div class="swiper-slide gallary__slide">
+          <div class="gallary__card">
+            <img src="/Rick-and-Morty/assets/episode-6-4cafa9bf.jpg" srcset="/Rick-and-Morty/assets/episode-6-4cafa9bf.jpg 1x, /Rick-and-Morty/assets/episode-6@2x-09a8baea.jpg 2x, /Rick-and-Morty/assets/episode-6@3x-2509ad0a.jpg 3x" alt="Rick and Morty scene 6" class="gallary__img" />
+          </div>
+        </div>
+
+        <div class="swiper-slide gallary__slide">
+          <div class="gallary__card">
+            <img src="/Rick-and-Morty/assets/episode-7-6ab36b14.jpg" srcset="/Rick-and-Morty/assets/episode-7-6ab36b14.jpg 1x, /Rick-and-Morty/assets/episode-7@2x-cca24ea6.jpg 2x, /Rick-and-Morty/assets/episode-7@3x-563a024b.jpg 3x" alt="Rick and Morty scene 7" class="gallary__img" />
+          </div>
+        </div>
+
+        <div class="swiper-slide gallary__slide">
+          <div class="gallary__card">
+            <img src="/Rick-and-Morty/assets/episode-8-059512be.jpg" srcset="/Rick-and-Morty/assets/episode-8-059512be.jpg 1x, /Rick-and-Morty/assets/episode-8@2x-9f2d31da.jpg 2x, /Rick-and-Morty/assets/episode-8@3x-59ae6c8f.jpg 3x" alt="Rick and Morty scene 8" class="gallary__img" />
+          </div>
+        </div>
       </div>
     </div>
 
-    <p class="footer-subtext">Privacy Policy Public Offering Agreement</p>
+    <div class="container gallary__footer">
+      <a href="./episodes.html" class="gallary__btn">Episodes</a>
+    </div>
   </div>
 </section>
+  <footer class="footer-light" id="footer" aria-label="Footer">
+  <div class="container">
+    <div class="footer-light__items">
+      <a href="./index.html" class="footer-light__logo-link" aria-label="Rick and Morty home">
+        <img class="footer-light__image" src="/Rick-and-Morty/assets/footerRickAndMorty-1c2b8bea.svg" alt="Rick and Morty"
+          width="225" height="135" />
+      </a>
 
+      <nav class="footer-light__texts" aria-label="Footer navigation">
+        <a class="footer-light__text" href="./characters.html">Characters</a>
+        <a class="footer-light__text" href="./episodes.html">Episodes</a>
+      </nav>
+
+      <ul class="footer-light__socials">
+        <li>
+          <a href="https://facebook.com" class="footer-light__social-link" target="_blank" rel="noopener noreferrer"
+            aria-label="Facebook">
+            <svg class="footer-light__icon" width="24" height="24">
+              <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-facebook"></use>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://twitter.com" class="footer-light__social-link" target="_blank" rel="noopener noreferrer"
+            aria-label="Twitter">
+            <svg class="footer-light__icon" width="24" height="24">
+              <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-twitter"></use>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a href="https://instagram.com" class="footer-light__social-link" target="_blank" rel="noopener noreferrer"
+            aria-label="Instagram">
+            <svg class="footer-light__icon" width="24" height="24">
+              <use href="/Rick-and-Morty/assets/symbol-defs-393509d1.svg#icon-instagram"></use>
+            </svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <p class="footer-light__subtext">Privacy Policy Public Offering Agreement</p>
+  </div>
+</footer>
 
   
 </body>
