@@ -15,14 +15,29 @@
 }
 
 .footer__image {
-  width: 225px;
-  height: 135px;
+  width: 149px;
+  height: 107px;
+
+  @media (min-width: 768px) {
+    width: 225px;
+    height: 135px;
+  }
 }
 
+.group__1 {
+  display: block;
+  @media (min-width: 768px) {
+    display: flex;
+  }
+}
 .footer__texts {
   display: flex;
   flex-direction: column;
   justify-content: center;
+  margin-right: 79px;
+  @media (min-width: 1200px) {
+    margin-right: 370px;
+  }
 }
 
 .footer__text {
@@ -47,14 +62,18 @@
 
 .footer__icon {
   fill: currentColor;
-  width: 54px;
-  height: 54px;
+  width: 40px;
+  height: 40px;
   box-sizing: border-box;
   border: 1px solid #d9d9d9;
   border-radius: 12px;
   transition:
     background-color 0.3s ease,
     border-color 0.3s ease;
+  @media (min-width: 768px) {
+    width: 56px;
+    height: 56px;
+  }
 }
 .footer__icon:hover {
   border-color: $color-accent;

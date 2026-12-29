@@ -1,22 +1,29 @@
 import Swiper from 'swiper';
+import { Autoplay } from 'swiper/modules';
+
 import 'swiper/css';
+
 const swiper = new Swiper('.mySwiper', {
-  slidesPerView: 3,
-  spaceBetween: 30,
+  modules: [Autoplay],
+
+  slidesPerView: 1.5,
+  spaceBetween: 15,
+
   loop: true,
+
   autoplay: {
     delay: 1000,
+    disableOnInteraction: false,
   },
+
   centeredSlides: true,
+
   breakpoints: {
-    320: {
+    468: {
       slidesPerView: 2,
     },
     768: {
-      slidesPerView: 3.5,
+      slidesPerView: 3,
     },
   },
 });
-
-
-console.log(swiper)
