@@ -1,25 +1,151 @@
-.swiper {
-  height: 220px;
+@use "../utils/variebles" as *;
+
+.gallary {
+  background-color: $color-bg-primary;
 }
 
-.swiper-slide {
-  text-align: center;
-  font-size: 18px;
-  background: #444;
+.gallary__box {
+  padding: 48px 0 56px;
+  border-radius: 40px;
+  overflow: hidden;
+  background-color: $color-bg-dark;
+  color: $color-text-white;
+}
+
+.gallary__title {
+  max-width: 335px;
+  margin: 0 0 32px;
+  font-family: $font-family;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: $color-text-white;
+}
+
+.gallary__title-pill {
+  display: inline-block;
+  padding: 0 14px 3px;
+  border-radius: 999px;
+  background-color: $color-accent;
+  color: $color-text-white;
+  line-height: 1.1;
+}
+
+.gallary__slider {
+  width: 100%;
+  margin-bottom: 32px;
+  overscroll-behavior-x: contain;
+}
+
+.gallary__wrapper {
   display: flex;
-  justify-content: center;
   align-items: center;
-  width: 220px;
-  height: 200px;
 }
 
-.swiper-wraper {
-  height: 200px;
+.gallary__slide {
+  flex-shrink: 0;
+  height: auto;
 }
 
-.swiper-slide img {
+.gallary__card {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 2px solid $color-accent;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: $color-bg-dark;
+}
+
+.gallary__img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.gallary__footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.gallary__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background-color: $color-accent;
+  font-family: $font-family;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: $color-bg-dark;
+  text-decoration: none;
+  transition: background-color 250ms ease, transform 250ms ease;
+
+  &:hover,
+  &:focus-visible {
+    background-color: $color-text-white;
+    transform: translateY(-1px);
+  }
+}
+
+@media (min-width: 768px) {
+  .gallary__box {
+    padding: 64px 0 72px;
+    border-radius: 60px;
+  }
+
+  .gallary__title {
+    max-width: 620px;
+    margin-bottom: 48px;
+    font-size: 44px;
+    line-height: 1.2;
+  }
+
+  .gallary__title-pill {
+    padding: 0 22px 4px;
+  }
+
+  .gallary__slider {
+    margin-bottom: 40px;
+  }
+
+  .gallary__card {
+    border-radius: 22px;
+  }
+
+  .gallary__btn {
+    padding: 14px 28px;
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .gallary__box {
+    padding: 80px 0 96px;
+    border-radius: 80px;
+  }
+
+  .gallary__title {
+    max-width: 820px;
+    margin-bottom: 56px;
+    font-size: 56px;
+  }
+
+  .gallary__title-pill {
+    padding: 0 28px 6px;
+  }
+
+  .gallary__slider {
+    margin-bottom: 48px;
+  }
+
+  .gallary__card {
+    border-width: 3px;
+    border-radius: 26px;
+  }
 }

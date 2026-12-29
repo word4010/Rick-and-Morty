@@ -88,7 +88,7 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     width: 60px;
     height: 60px;
     border-radius: 50%;
-    color: $color-text-white;
+    color: rgba(128, 128, 128, 1);
     text-decoration: none;
     transition:
         color 280ms $ease-spring,
