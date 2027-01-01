@@ -1,4 +1,9 @@
 @use "../utils/variebles" as *;
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
 
 $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
