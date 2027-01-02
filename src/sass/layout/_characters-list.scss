@@ -216,7 +216,8 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     &.is-loading {
         background: linear-gradient(90deg,
                 $color-bg-dark 25%,
-                rgba($color-accent, 0.18) 50\%, $color-bg-dark 75%);
+                rgba($color-accent, 0.18) 50%,
+                $color-bg-dark 75%);
         background-size: 200% 100%;
         animation: skeleton-shimmer 1.4s ease-in-out infinite;
     }
@@ -304,6 +305,72 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     animation: catalog-spin 700ms linear infinite;
 }
 
+.scroll-top-btn {
+    position: fixed;
+    right: 16px;
+    bottom: 20px;
+    z-index: 50;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1.5px solid $color-text-primary;
+    border-radius: 50%;
+    background-color: $color-accent;
+    color: $color-text-primary;
+    cursor: pointer;
+    touch-action: manipulation;
+    box-shadow: 0 8px 20px rgba($color-bg-dark, 0.22);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(16px) scale(0.9);
+    transition:
+        opacity 260ms $ease-spring,
+        visibility 260ms $ease-spring,
+        transform 280ms $ease-spring,
+        background-color 280ms $ease-spring,
+        box-shadow 280ms $ease-spring;
+
+    &.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+    }
+
+    &:hover,
+    &:focus-visible {
+        background-color: $color-accent-hover;
+        transform: translateY(-4px) scale(1.04);
+        box-shadow: 0 12px 26px rgba($color-accent-hover, 0.45);
+        outline: none;
+
+        .scroll-top-btn__icon {
+            transform: translateY(-2px);
+        }
+    }
+
+    &:active {
+        transform: translateY(-1px) scale(0.95);
+        box-shadow: 0 4px 12px rgba($color-accent-hover, 0.35);
+    }
+}
+
+.scroll-top-btn__icon {
+    display: block;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    pointer-events: none;
+    transition: transform 260ms $ease-spring;
+}
+
 @media (min-width: 768px) {
     .characters-section {
         padding: 48px 0 96px;
@@ -364,6 +431,18 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     .empty-state__text {
         font-size: 20px;
     }
+
+    .scroll-top-btn {
+        right: 28px;
+        bottom: 28px;
+        width: 56px;
+        height: 56px;
+    }
+
+    .scroll-top-btn__icon {
+        width: 26px;
+        height: 26px;
+    }
 }
 
 @media (min-width: 1280px) {
@@ -403,5 +482,10 @@ $ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
 
     .characters-empty {
         padding: 112px 0;
+    }
+
+    .scroll-top-btn {
+        right: 40px;
+        bottom: 40px;
     }
 }

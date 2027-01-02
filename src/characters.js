@@ -2,10 +2,12 @@ import { fetchCharacters } from './js/api.js';
 import { createCharactersMarkup } from './js/create-characters-markup.js';
 import { initModalsListeners, openCharacterModal } from './js/modals.js';
 import { initTagsDrag } from './js/tags-drag.js';
+import { initScrollToTop } from './js/scroll-to-top.js';
 
 const NAME_REGEX = /^[a-zA-Z0-9\s.'-]*$/;
-const BATCH_SIZE = 8; 
+const BATCH_SIZE = 8;
 const SCROLL_DELAY_MS = 1500;
+const SENTINEL_MARGIN = 100;
 
 const refs = {
   form: document.querySelector('.characters-filters'),
@@ -31,7 +33,19 @@ let timer = null;
 let reqId = 0;
 let activeController = null;
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const sleep = (ms, signal) =>
+  new Promise((resolve) => {
+    if (signal?.aborted) return resolve();
+    const onAbort = () => {
+      clearTimeout(id);
+      resolve();
+    };
+    const id = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
 
 const setLoader = (v) => {
   if (refs.loader) refs.loader.hidden = !v;
@@ -45,91 +59,78 @@ const setEmpty = (v) => {
 const hasMore = () =>
   state.buffer.length > 0 || state.apiPage < state.totalPages;
 
-const loadSingleImage = async (img, signal, maxRetries = 2) => {
-  const baseSrc = img.dataset.src;
-  if (!baseSrc || !img.isConnected || signal.aborted) return;
+const isSentinelVisible = () => {
+  if (!refs.sentinel || refs.list?.hidden) return false;
+  return refs.sentinel.getBoundingClientRect().top <= window.innerHeight + SENTINEL_MARGIN;
+};
+
+const waitForImage = (img, src, signal) =>
+  new Promise((resolve) => {
+    const done = (ok) => {
+      clearTimeout(timeoutId);
+      img.onload = img.onerror = null;
+      signal.removeEventListener('abort', onAbort);
+      resolve(ok);
+    };
+    const onAbort = () => done(false);
+    const timeoutId = setTimeout(() => done(false), 6000);
+
+    img.onload = () => done(true);
+    img.onerror = () => done(false);
+    signal.addEventListener('abort', onAbort, { once: true });
+    img.src = src;
+
+    if (img.complete && img.naturalWidth > 0) done(true);
+  });
+
+const loadSingleImage = async (img, signal) => {
+  const src = img.dataset.src;
+  if (!src || !img.isConnected || signal.aborted) return;
   img.removeAttribute('data-src');
 
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+  for (let attempt = 0; attempt <= 2; attempt++) {
     if (!img.isConnected || signal.aborted) return;
+    const ok = await waitForImage(
+      img,
+      attempt === 0 ? src : `${src}?r=${attempt}`,
+      signal
+    );
+    if (signal.aborted) return;
 
-    const ok = await new Promise((resolve) => {
-      let settled = false;
-      const done = (result) => {
-        if (settled) return;
-        settled = true;
-        clearTimeout(timeoutId);
-        img.removeEventListener('load', onLoad);
-        img.removeEventListener('error', onError);
-        signal.removeEventListener('abort', onAbort);
-        resolve(result);
-      };
-
-      const onLoad = () => done(true);
-      const onError = () => done(false);
-      const onAbort = () => done(true);
-
-      const timeoutId = setTimeout(() => done(false), 6000);
-      img.addEventListener('load', onLoad, { once: true });
-      img.addEventListener('error', onError, { once: true });
-      signal.addEventListener('abort', onAbort, { once: true });
-
-      img.src = attempt === 0 ? baseSrc : `${baseSrc}?r=${attempt}`;
-      if (img.complete && img.naturalWidth > 0) done(true);
-    });
-
-    if (ok || signal.aborted) {
+    if (ok) {
       img.classList.add('is-loaded');
       img.closest('.character-card__thumb')?.classList.remove('is-loading');
       return;
     }
 
-    if (attempt < maxRetries) {
-      await sleep(2500);
-    }
+    if (attempt < 2) await sleep(2000, signal);
   }
 
-  img.classList.add('is-loaded');
   img.closest('.character-card__thumb')?.classList.remove('is-loading');
 };
 
 const loadImagesInBatches = async (signal) => {
-  const pending = Array.from(refs.list?.querySelectorAll('img[data-src]') || []);
+  const pending = [...(refs.list?.querySelectorAll('img[data-src]') || [])];
 
   for (let i = 0; i < pending.length; i += 2) {
     if (signal.aborted) return;
-    const pair = pending.slice(i, i + 2);
-    await Promise.all(pair.map((img) => loadSingleImage(img, signal)));
+    await Promise.all(
+      pending.slice(i, i + 2).map((img) => loadSingleImage(img, signal))
+    );
     if (i + 2 < pending.length && !signal.aborted) {
-      await sleep(200);
+      await sleep(200, signal);
     }
   }
 };
 
-// Добираем данные с API в буфер (с повтором при ошибке)
 const fillBuffer = async (signal) => {
   while (state.buffer.length < BATCH_SIZE && state.apiPage < state.totalPages) {
     if (signal.aborted) return;
     const nextPage = state.apiPage + 1;
-
-    let data = null;
-    for (let attempt = 0; attempt < 3; attempt++) {
-      try {
-        data = await fetchCharacters(
-          { page: nextPage, ...state.filters },
-          { signal }
-        );
-        break;
-      } catch (error) {
-        if (error.name === 'AbortError' || signal.aborted) throw error;
-        if (attempt < 2) {
-          await sleep(2500);
-        } else {
-          throw error;
-        }
-      }
-    }
-
+    const data = await fetchCharacters(
+      { page: nextPage, ...state.filters },
+      { signal }
+    );
     if (!data || signal.aborted) return;
 
     state.apiPage = nextPage;
@@ -138,8 +139,15 @@ const fillBuffer = async (signal) => {
     if (Array.isArray(data.results) && data.results.length) {
       state.buffer.push(...data.results);
     } else {
+      state.totalPages = state.apiPage;
       break;
     }
+  }
+};
+
+const tryLoadMore = () => {
+  if (!state.loading && hasMore() && isSentinelVisible()) {
+    loadNextBatch(false);
   }
 };
 
@@ -153,8 +161,9 @@ const loadNextBatch = async (reset = false) => {
 
   const controller = new AbortController();
   activeController = controller;
-
   const id = ++reqId;
+  let hadError = false;
+
   state.loading = true;
   setLoader(true);
 
@@ -166,7 +175,7 @@ const loadNextBatch = async (reset = false) => {
 
   try {
     if (!reset) {
-      await sleep(SCROLL_DELAY_MS);
+      await sleep(SCROLL_DELAY_MS, controller.signal);
       if (id !== reqId || controller.signal.aborted) return;
     }
 
@@ -177,7 +186,7 @@ const loadNextBatch = async (reset = false) => {
 
     if (!batch.length) {
       if (reset) {
-        refs.list.innerHTML = '';
+        if (refs.list) refs.list.innerHTML = '';
         setEmpty(true);
       }
       return;
@@ -186,14 +195,15 @@ const loadNextBatch = async (reset = false) => {
     setEmpty(false);
     const html = createCharactersMarkup(batch);
     if (reset) {
-      refs.list.innerHTML = html;
-    } else {
+      if (refs.list) refs.list.innerHTML = html;
+    } else if (refs.list) {
       refs.list.insertAdjacentHTML('beforeend', html);
     }
 
     await loadImagesInBatches(controller.signal);
   } catch (error) {
     if (error.name === 'AbortError' || id !== reqId) return;
+    hadError = true;
     console.warn('[Characters] Failed to load:', error);
     if (reset && refs.list && !refs.list.children.length) {
       setEmpty(true);
@@ -202,6 +212,7 @@ const loadNextBatch = async (reset = false) => {
     if (id === reqId) {
       state.loading = false;
       setLoader(false);
+      if (!hadError) tryLoadMore();
     }
   }
 };
@@ -209,11 +220,9 @@ const loadNextBatch = async (reset = false) => {
 if (refs.sentinel) {
   new IntersectionObserver(
     (entries) => {
-      if (entries[0]?.isIntersecting && !state.loading && hasMore()) {
-        loadNextBatch(false);
-      }
+      if (entries[0]?.isIntersecting) tryLoadMore();
     },
-    { rootMargin: '0px' }
+    { rootMargin: `0px 0px ${SENTINEL_MARGIN}px 0px` }
   ).observe(refs.sentinel);
 }
 
@@ -250,5 +259,6 @@ refs.list?.addEventListener('click', (e) => {
 });
 
 initModalsListeners();
+initScrollToTop('.characters-section');
 loadNextBatch(true);
 initTagsDrag();

@@ -2,8 +2,10 @@ import { fetchEpisodes } from './js/api.js';
 import { createEpisodesMarkup } from './js/create-episodes-markup.js';
 import { initModalsListeners, openEpisodeModal } from './js/modals.js';
 import { initTagsDrag } from './js/tags-drag.js';
+import { initScrollToTop, scrollToCatalogTop } from './js/scroll-to-top.js';
 
 const NAME_REGEX = /^[a-zA-Z0-9\s.'-]*$/;
+const SENTINEL_MARGIN = 200; 
 
 const refs = {
   form: document.querySelector('.episodes-filters'),
@@ -11,18 +13,27 @@ const refs = {
   seasonSelect: document.querySelector('#episode-season-select'),
   list: document.querySelector('[data-episodes-list]'),
   empty: document.querySelector('[data-episodes-empty]'),
+  sentinel: document.querySelector('[data-episodes-sentinel]'),
   loader: document.querySelector('[data-episodes-loader]'),
 };
 
 const state = {
   filters: { name: '', episode: '' },
+  buffer: [],
+  apiPage: 0,
+  totalPages: 1,
+  loading: false,
 };
 
 let timer = null;
 let reqId = 0;
 let activeController = null;
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const getBatchSize = () => {
+  if (window.innerWidth >= 1280) return 12; 
+  if (window.innerWidth >= 768) return 6;  
+  return 3;                                 
+};
 
 const setLoader = (v) => {
   if (refs.loader) refs.loader.hidden = !v;
@@ -33,6 +44,17 @@ const setEmpty = (v) => {
   if (refs.list) refs.list.hidden = v;
 };
 
+const hasMore = () =>
+  state.buffer.length > 0 || state.apiPage < state.totalPages;
+
+const isSentinelVisible = () => {
+  if (!refs.sentinel || refs.list?.hidden) return false;
+  return (
+    refs.sentinel.getBoundingClientRect().top <=
+    window.innerHeight + SENTINEL_MARGIN
+  );
+};
+
 const animateCards = (startIndex = 0) => {
   const items = Array.from(refs.list?.children || []).slice(startIndex);
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -40,12 +62,12 @@ const animateCards = (startIndex = 0) => {
   items.forEach((item, index) => {
     item.animate(
       [
-        { opacity: 0, transform: 'translateY(16px)' },
+        { opacity: 0, transform: 'translateY(14px)' },
         { opacity: 1, transform: 'translateY(0)' },
       ],
       {
-        duration: 380,
-        delay: Math.min(index * 25, 350),
+        duration: 280,
+        delay: Math.min(index * 18, 220),
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
         fill: 'backwards',
       }
@@ -53,85 +75,116 @@ const animateCards = (startIndex = 0) => {
   });
 };
 
-const fetchEpisodesPageWithRetry = async (params, signal, maxRetries = 2) => {
-  for (let attempt = 0; attempt <= maxRetries; attempt++) {
-    try {
-      return await fetchEpisodes(params, { signal });
-    } catch (error) {
-      if (error.name === 'AbortError' || signal.aborted) throw error;
-      if (attempt < maxRetries) {
-        await sleep(1500);
-        continue;
-      }
-      throw error;
+const fillBuffer = async (batchSize, signal) => {
+  while (state.buffer.length < batchSize && state.apiPage < state.totalPages) {
+    if (signal.aborted) return;
+    const nextPage = state.apiPage + 1;
+    const data = await fetchEpisodes(
+      { page: nextPage, ...state.filters },
+      { signal }
+    );
+    if (!data || signal.aborted) return;
+
+    state.apiPage = nextPage;
+    state.totalPages = Number(data.info?.pages) || 0;
+
+    if (Array.isArray(data.results) && data.results.length) {
+      state.buffer.push(...data.results);
+    } else {
+      state.totalPages = state.apiPage;
+      break;
     }
   }
 };
 
-const loadAllEpisodes = async () => {
-  if (activeController) {
+const tryLoadMore = () => {
+  if (!state.loading && hasMore() && isSentinelVisible()) {
+    loadNextBatch(false);
+  }
+};
+
+const loadNextBatch = async (reset = false, shouldScroll = false) => {
+  if (state.loading && !reset) return;
+  if (!reset && !hasMore()) return;
+
+  if (reset && activeController) {
     activeController.abort();
   }
 
   const controller = new AbortController();
   activeController = controller;
-
   const id = ++reqId;
+  const batchSize = getBatchSize();
+  let hadError = false;
+
+  state.loading = true;
   setLoader(true);
 
+  if (reset) {
+    state.buffer = [];
+    state.apiPage = 0;
+    state.totalPages = 1;
+  }
+
   try {
-    let page = 1;
-    let totalPages = 1;
+    await fillBuffer(batchSize, controller.signal);
+    if (id !== reqId || controller.signal.aborted) return;
 
-    while (page <= totalPages) {
-      const data = await fetchEpisodesPageWithRetry(
-        { page, ...state.filters },
-        controller.signal
-      );
-      if (id !== reqId || controller.signal.aborted) return;
+    const batch = state.buffer.splice(0, batchSize);
 
-      const results = Array.isArray(data?.results) ? data.results : [];
-      totalPages = Number(data?.info?.pages) || 0;
-
-      if (!results.length) {
-        if (page === 1) {
-          if (refs.list) refs.list.innerHTML = '';
-          setEmpty(true);
+    if (!batch.length) {
+      if (reset) {
+        if (refs.list) refs.list.innerHTML = '';
+        setEmpty(true);
+        if (shouldScroll) {
+          scrollToCatalogTop('.episodes-section', { onlyIfBelow: true });
         }
-        break;
       }
+      return;
+    }
 
-      setEmpty(false);
-      const html = createEpisodesMarkup(results);
+    setEmpty(false);
+    const html = createEpisodesMarkup(batch);
 
-      if (page === 1) {
-        if (refs.list) {
-          refs.list.innerHTML = html;
-          animateCards(0);
-        }
-        if (window.scrollY > 0) {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-      } else if (refs.list) {
-        const startIndex = refs.list.children.length;
-        refs.list.insertAdjacentHTML('beforeend', html);
-        animateCards(startIndex);
+    if (reset) {
+      if (refs.list) {
+        refs.list.innerHTML = html;
+        animateCards(0);
       }
-
-      page += 1;
+      if (shouldScroll) {
+        scrollToCatalogTop('.episodes-section', { onlyIfBelow: true });
+      }
+    } else if (refs.list) {
+      const startIndex = refs.list.children.length;
+      refs.list.insertAdjacentHTML('beforeend', html);
+      animateCards(startIndex);
     }
   } catch (error) {
     if (error.name === 'AbortError' || id !== reqId) return;
+    hadError = true;
     console.warn('[Episodes] Failed to load:', error);
-    if (refs.list && !refs.list.children.length) {
+    if (reset && refs.list && !refs.list.children.length) {
       setEmpty(true);
     }
   } finally {
     if (id === reqId) {
+      state.loading = false;
       setLoader(false);
+      if (!hadError && !(reset && shouldScroll)) {
+        tryLoadMore();
+      }
     }
   }
 };
+
+if (refs.sentinel) {
+  new IntersectionObserver(
+    (entries) => {
+      if (entries[0]?.isIntersecting) tryLoadMore();
+    },
+    { rootMargin: `0px 0px ${SENTINEL_MARGIN}px 0px` }
+  ).observe(refs.sentinel);
+}
 
 const applyFilters = () => {
   const name = refs.nameInput?.value.trim() || '';
@@ -147,7 +200,7 @@ const applyFilters = () => {
     name,
     episode: season === 'all' ? '' : season,
   };
-  loadAllEpisodes();
+  loadNextBatch(true, true);
 };
 
 refs.form?.addEventListener('submit', (e) => e.preventDefault());
@@ -165,5 +218,6 @@ refs.list?.addEventListener('click', (event) => {
 });
 
 initModalsListeners();
-loadAllEpisodes();
+initScrollToTop('.episodes-section');
+loadNextBatch(true, false);
 initTagsDrag();
