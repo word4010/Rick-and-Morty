@@ -79,7 +79,10 @@
 
 .footer-light__icon {
   display: block;
+  width: 20px;
+  height: 20px;
   fill: currentColor;
+  flex-shrink: 0;
 }
 
 .footer-light__subtext {
