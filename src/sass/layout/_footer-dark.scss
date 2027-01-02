@@ -78,9 +78,13 @@
 }
 
 .footer-dark__icon {
-    display: block;
-    fill: currentColor;
+  display: block;
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+  flex-shrink: 0;
 }
+
 
 .footer-dark__subtext {
     margin: 48px 0 0;
